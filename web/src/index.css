@@ -196,17 +196,176 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
-.goal {
-  margin: 28px 0 0;
-  padding: 16px 20px;
+/* End goal */
+
+.goal-section {
+  margin-top: 48px;
+}
+
+.goal-section h2 {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.thesis {
+  margin: 18px 0 0;
+  padding: 18px 22px;
   max-width: 72ch;
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--text-h);
   background: var(--accent-soft);
   border-left: 3px solid var(--accent);
   border-radius: 0 10px 10px 0;
 }
 
-.goal strong {
+.gap {
+  margin: 16px 0 0;
+  max-width: 72ch;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.metric {
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.metric h4 {
+  font-size: 15px;
+}
+
+.metric p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.questions-title {
+  margin-top: 36px;
+  font-size: 18px;
+}
+
+.questions {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.questions li {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.question {
+  margin: 0;
+  font-weight: 600;
   color: var(--text-h);
+}
+
+.question-modules {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.question-modules a {
+  text-decoration: none;
+}
+
+.question-modules a:hover {
+  text-decoration: underline;
+}
+
+/* Tags */
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.tag-rq {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.tag-sketch {
+  font-weight: 500;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.module-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.level {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.level-beginner {
+  color: #2f6f5e;
+  background: #e5f0ec;
+}
+
+.level-intermediate {
+  color: #6b4fa0;
+  background: #eee8f7;
+}
+
+.level-advanced {
+  color: #9a3b2b;
+  background: #f8e6e2;
+}
+
+@media (prefers-color-scheme: dark) {
+  .level-beginner {
+    color: #7fc8b2;
+    background: #1d2d29;
+  }
+  .level-intermediate {
+    color: #c3aef0;
+    background: #2a2438;
+  }
+  .level-advanced {
+    color: #f0a595;
+    background: #3a2420;
+  }
 }
 
 /* Roadmap strip */
@@ -427,8 +586,9 @@ a {
     grid-template-columns: auto 1fr;
   }
 
-  .badge {
+  .module-meta {
     grid-column: 2;
+    flex-direction: row;
     justify-self: start;
   }
 

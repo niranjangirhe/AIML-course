@@ -1,10 +1,17 @@
-import { allModules, course, parts, type Module } from '../data/curriculum'
+import {
+  allModules,
+  course,
+  parts,
+  researchQuestions,
+  sketchNames,
+  type Module,
+} from '../data/curriculum'
 
 const topicCount = allModules.reduce((n, m) => n + m.topics.length, 0)
-const subtopicCount = allModules.reduce(
-  (n, m) => n + m.topics.reduce((k, t) => k + t.subtopics.length, 0),
-  0,
-)
+
+function modulesFor(rq: string) {
+  return allModules.filter((m) => m.rqs.includes(rq) && m.id !== 'capstone')
+}
 
 function ModuleCard({ module }: { module: Module }) {
   return (
@@ -15,12 +22,30 @@ function ModuleCard({ module }: { module: Module }) {
           <h3>{module.title}</h3>
           <p className="module-summary">{module.summary}</p>
         </div>
-        <span className="badge">Coming soon</span>
+        <div className="module-meta">
+          <span className={`level level-${module.level.toLowerCase()}`}>{module.level}</span>
+          <span className="badge">Coming soon</span>
+        </div>
       </header>
 
       <p className="npc-angle">
         <strong>For your NPCs:</strong> {module.npcAngle}
       </p>
+
+      {(module.rqs.length > 0 || module.sketches.length > 0) && (
+        <div className="links">
+          {module.rqs.map((q) => (
+            <a key={q} href="#questions" className="tag tag-rq" title={researchQuestions.find((r) => r.id === q)?.question}>
+              {q}
+            </a>
+          ))}
+          {module.sketches.map((s) => (
+            <span key={s} className="tag tag-sketch">
+              {s}: {sketchNames[s]}
+            </span>
+          ))}
+        </div>
+      )}
 
       <div className="topics">
         {module.topics.map((topic) => (
@@ -49,6 +74,11 @@ export default function Home() {
       <aside className="toc" aria-label="Course contents">
         <p className="toc-title">Contents</p>
         <ol>
+          <li>
+            <a href="#goal" className="toc-part">
+              The end goal
+            </a>
+          </li>
           {parts.map((part, i) => (
             <li key={part.id}>
               <a href={`#${part.id}`} className="toc-part">
@@ -87,14 +117,49 @@ export default function Home() {
               <dd>{topicCount}</dd>
             </div>
             <div>
-              <dt>Subtopics</dt>
-              <dd>{subtopicCount}</dd>
+              <dt>Research questions</dt>
+              <dd>{researchQuestions.length}</dd>
             </div>
           </dl>
-          <p className="goal">
-            <strong>The goal.</strong> {course.goal}
-          </p>
         </header>
+
+        <section id="goal" className="goal-section">
+          <h2>The end goal</h2>
+          <blockquote className="thesis">{course.thesis}</blockquote>
+          <p className="gap">{course.gap}</p>
+          <div className="metrics">
+            {course.metrics.map((m) => (
+              <div key={m.name} className="metric">
+                <h4>{m.name}</h4>
+                <p>{m.detail}</p>
+              </div>
+            ))}
+          </div>
+
+          <h3 id="questions" className="questions-title">
+            Where each research question is prepared
+          </h3>
+          <ul className="questions">
+            {researchQuestions.map((q) => (
+              <li key={q.id}>
+                <span className="tag tag-rq">{q.id}</span>
+                <div>
+                  <p className="question">{q.question}</p>
+                  <p className="question-modules">
+                    {modulesFor(q.id).map((m, i) => (
+                      <span key={m.id}>
+                        {i > 0 && ' · '}
+                        <a href={`#${m.id}`}>
+                          {m.number} {m.title}
+                        </a>
+                      </span>
+                    ))}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <section className="roadmap" aria-label="Roadmap at a glance">
           <h2>Roadmap at a glance</h2>

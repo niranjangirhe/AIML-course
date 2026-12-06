@@ -1,4 +1,7 @@
 // The course roadmap. Every lesson page will hang off these ids later.
+// Built backwards from the thesis direction on girhe.com/research and girhe.com/portfolio.
+
+export type Level = 'Beginner' | 'Intermediate' | 'Advanced'
 
 export type Topic = {
   title: string
@@ -9,9 +12,14 @@ export type Module = {
   id: string
   number: number
   title: string
+  level: Level
   summary: string
   /** How this module feeds the end goal: on-device models driving dynamic NPCs. */
   npcAngle: string
+  /** Research questions (Q1–Q6) this module prepares you for. */
+  rqs: string[]
+  /** Your existing prototypes this module connects to. */
+  sketches: string[]
   topics: Topic[]
   /** The hands-on build that closes the module. */
   project: string
@@ -24,124 +32,202 @@ export type Part = {
   modules: Module[]
 }
 
+export type ResearchQuestion = {
+  id: string
+  question: string
+}
+
 export const course = {
   title: 'On-Device AI for Dynamic NPCs',
   subtitle:
-    'A hands-on refresher in AI and ML, rebuilt from the fundamentals toward one goal: small models that run inside a game and make its characters think.',
-  goal:
-    'By the end you should be able to train a small decision, sequence or language model, shrink it to fit a frame budget, run it on-device, and wire it into an NPC that perceives, remembers, decides and speaks.',
+    'A hands-on course that starts from zero and builds, step by step, to the research in your thesis proposal: compact models on the player’s own device that make NPCs remember, decide, react and speak.',
+  thesis:
+    'How can compact models running on the player’s own device make NPC behavior dynamic, from adaptive decisions to physics-driven responses, while maintaining real-time performance and behavioral consistency?',
+  gap: 'Your prototypes showed that compact models are already fast enough. What they lacked was reliable behavior: Mira welcomed a thief, and the ragdoll ignored the weight of what hit it. This course is built to close that gap.',
+  metrics: [
+    { name: 'Response latency', detail: 'Event to action, inside a budget such as 200 ms.' },
+    { name: 'Behavioral consistency', detail: 'Decisions follow memory and event details.' },
+    { name: 'Adaptability', detail: 'Behavior changes sensibly across repeated play.' },
+  ],
+}
+
+export const researchQuestions: ResearchQuestion[] = [
+  { id: 'Q1', question: 'Which decisions can run locally?' },
+  { id: 'Q2', question: 'How should an NPC use its memory?' },
+  { id: 'Q3', question: 'When should the world adapt?' },
+  { id: 'Q4', question: 'How does adaptation feel to the player?' },
+  { id: 'Q5', question: 'When should the game fall back to a script?' },
+  { id: 'Q6', question: 'Can specialised decision models support real-time gameplay?' },
+]
+
+export const sketchNames: Record<string, string> = {
+  'Sketch I': 'Physics-driven reactions',
+  'Sketch II': 'Mira, the shopkeeper with memory',
+  'Sketch III': 'Adaptive bosses',
+  'Sketch IV': 'Evolving enemy populations',
+  'Sketch V': 'Traffic that remembers',
 }
 
 export const parts: Part[] = [
   {
-    id: 'foundations',
-    title: 'Foundations',
-    tagline: 'The math and core ideas everything else stands on.',
+    id: 'start',
+    title: 'Starting from zero',
+    tagline: 'No prior AI or ML assumed. The tools, the math and the core idea of learning from data.',
     modules: [
       {
         id: 'orientation',
         number: 0,
         title: 'Orientation: the NPC problem',
+        level: 'Beginner',
         summary:
-          'What makes an NPC feel alive, how game AI does it today, and where learned models fit in.',
+          'What AI and ML actually are, how game AI works today, and the map from this course to your research questions.',
         npcAngle:
-          'Sets the target: every later module is judged by whether it helps an NPC act better within a real-time budget.',
+          'Sets the target. Every later module is judged by whether it helps an NPC act better within a real-time budget.',
+        rqs: ['Q1', 'Q5'],
+        sketches: ['Sketch II'],
         topics: [
           {
-            title: 'Classic game AI',
+            title: 'What AI and ML are',
+            subtopics: [
+              'Rules vs. learning from examples',
+              'Models, parameters and training in plain words',
+              'The main families: classical ML, neural nets, language models, RL',
+            ],
+          },
+          {
+            title: 'Classic game AI, your baseline',
             subtopics: [
               'Finite state machines',
               'Behavior trees',
-              'Utility AI',
+              'Utility AI and scoring',
               'Goal-oriented action planning (GOAP)',
-              'Pathfinding and steering in brief',
             ],
           },
           {
-            title: 'Where learning helps',
+            title: 'Where learned models fit',
             subtopics: [
-              'Scripted vs. learned behavior',
-              'Adaptivity, variety and believability',
-              'Hybrid designs: learned models inside a classic loop',
+              'Decisions, memory, reactions and dialogue as separate jobs',
+              'Hybrid designs: models inside a scripted loop',
+              'Rules as a safety fallback',
             ],
           },
           {
-            title: 'On-device constraints',
-            subtopics: [
-              'Frame budgets and latency',
-              'Memory and model size',
-              'Determinism, testing and control',
-              'Privacy and offline play',
-            ],
-          },
-          {
-            title: 'Toolkit setup',
-            subtopics: ['Python and notebooks', 'NumPy', 'PyTorch', 'How this course is laid out'],
+            title: 'The constraints',
+            subtopics: ['Frame budgets and latency', 'Memory and VRAM', 'Determinism and testing'],
           },
         ],
-        project: 'Build a tiny utility-AI NPC as the baseline every learned model must beat.',
+        project: 'Rebuild rule-based Mira as a utility-AI NPC. It becomes the baseline every model must beat.',
+      },
+      {
+        id: 'python',
+        number: 1,
+        title: 'Python and the data toolkit',
+        level: 'Beginner',
+        summary: 'The working tools of ML: Python, notebooks, arrays, tables and plots.',
+        npcAngle:
+          'Every experiment in your thesis is a script that logs game data, trains a model and plots the result.',
+        rqs: [],
+        sketches: [],
+        topics: [
+          {
+            title: 'Python for ML',
+            subtopics: [
+              'Python refresher for a JS/TS developer',
+              'Virtual environments and packages',
+              'Jupyter notebooks',
+            ],
+          },
+          {
+            title: 'NumPy',
+            subtopics: ['Arrays and shapes', 'Vectorized math instead of loops', 'Broadcasting', 'Random numbers and seeds'],
+          },
+          {
+            title: 'Data handling',
+            subtopics: ['pandas DataFrames', 'Loading CSV and JSON game logs', 'Cleaning, grouping and joining'],
+          },
+          {
+            title: 'Plotting',
+            subtopics: ['Line, bar and scatter plots with matplotlib', 'Histograms and distributions', 'Plotting results honestly'],
+          },
+        ],
+        project: 'Simulate 1,000 shop visits to Mira, log them to a table and chart how her prices vary.',
       },
       {
         id: 'math',
-        number: 1,
-        title: 'Math refresher',
-        summary: 'Just enough linear algebra, calculus and probability to read and build models.',
+        number: 2,
+        title: 'Math foundations, from the ground up',
+        level: 'Beginner',
+        summary: 'The math behind every model, taught visually and in code rather than by proof.',
         npcAngle:
-          'Vectors describe game state, gradients train behavior, probabilities describe uncertain choices.',
+          'Vectors describe game state, gradients train behavior, and probabilities describe how sure an NPC is.',
+        rqs: ['Q5'],
+        sketches: [],
         topics: [
+          {
+            title: 'Functions and graphs',
+            subtopics: ['Functions as input to output', 'Linear, exponential and log functions', 'Sigmoid and softmax'],
+          },
           {
             title: 'Linear algebra',
             subtopics: [
-              'Vectors, norms and dot products',
+              'Vectors and what they represent',
+              'Dot products and similarity',
               'Matrices and matrix multiplication',
-              'Linear maps and shapes',
-              'Eigenvectors and SVD, intuitively',
+              'Shapes: the most common bug in ML code',
             ],
           },
           {
             title: 'Calculus',
             subtopics: [
-              'Derivatives and partial derivatives',
+              'Slope and the derivative',
+              'Partial derivatives and gradients',
               'The chain rule',
-              'Gradients and the Jacobian',
               'Optimization as walking downhill',
             ],
           },
           {
-            title: 'Probability and statistics',
+            title: 'Probability',
             subtopics: [
-              'Random variables and distributions',
+              'Events, probability and distributions',
+              'Conditional probability and Bayes’ rule',
               'Expectation and variance',
-              "Bayes' rule",
-              'Maximum likelihood',
+              'Sampling',
             ],
           },
           {
-            title: 'Information theory',
-            subtopics: ['Entropy', 'Cross-entropy', 'KL divergence', 'Why these become loss functions'],
+            title: 'Statistics and information',
+            subtopics: [
+              'Mean, median and percentiles',
+              'Maximum likelihood',
+              'Entropy and cross-entropy',
+              'KL divergence',
+            ],
           },
         ],
-        project: 'Implement gradient descent from scratch in NumPy and fit a line, then a curve.',
+        project: 'Implement gradient descent in NumPy and fit a curve, plotting every step.',
       },
       {
         id: 'ml-fundamentals',
-        number: 2,
-        title: 'Machine learning fundamentals',
-        summary: 'The core loop of learning from data, and how to tell if it worked.',
+        number: 3,
+        title: 'How machines learn',
+        level: 'Beginner',
+        summary: 'The core loop of learning from data, and how to tell whether it worked.',
         npcAngle:
           'Every NPC model, from a decision tree to a language model, is trained and judged with this loop.',
+        rqs: ['Q1', 'Q6'],
+        sketches: [],
         topics: [
           {
             title: 'Framing problems',
             subtopics: [
               'Supervised, unsupervised and reinforcement learning',
               'Regression vs. classification',
-              'Features and labels from game telemetry',
+              'Features and labels from game state',
             ],
           },
           {
             title: 'Training',
-            subtopics: ['Loss functions', 'Gradient descent and its variants', 'Learning rate'],
+            subtopics: ['Loss functions', 'Gradient descent', 'Learning rate', 'Linear and logistic regression'],
           },
           {
             title: 'Generalization',
@@ -154,22 +240,30 @@ export const parts: Part[] = [
           },
           {
             title: 'Evaluation',
-            subtopics: ['Accuracy, precision, recall, F1', 'Confusion matrices', 'Cross-validation'],
+            subtopics: [
+              'Accuracy, precision, recall, F1',
+              'Confusion matrices',
+              'Class imbalance',
+              'Baselines: always compare with something simple',
+            ],
           },
         ],
-        project: 'Predict a player action from logged game state with logistic regression.',
+        project: 'Predict whether a player will steal again from their history, using logistic regression.',
       },
       {
         id: 'decision-models',
-        number: 3,
+        number: 4,
         title: 'Classical decision models',
+        level: 'Beginner',
         summary: 'Small, fast, explainable models that make choices from features.',
         npcAngle:
-          'Tiny and interpretable: a decision tree can replace a hand-written behavior tree and still run in microseconds.',
+          'A decision tree runs in microseconds and reads like a behavior tree. It is the cheapest learned decision-maker.',
+        rqs: ['Q1', 'Q6'],
+        sketches: ['Sketch I', 'Sketch II'],
         topics: [
           {
             title: 'Decision trees',
-            subtopics: ['Splitting criteria: Gini and entropy', 'Depth and pruning', 'Reading a tree as rules'],
+            subtopics: ['Splitting by Gini and entropy', 'Depth and pruning', 'Reading a tree as rules'],
           },
           {
             title: 'Ensembles',
@@ -177,33 +271,36 @@ export const parts: Part[] = [
           },
           {
             title: 'Other compact models',
-            subtopics: ['k-nearest neighbors', 'Naive Bayes', 'Linear and logistic models'],
+            subtopics: ['k-nearest neighbors', 'Naive Bayes', 'Support vector machines in brief'],
           },
           {
             title: 'Unsupervised tools',
             subtopics: ['k-means clustering', 'PCA', 'Clustering player styles'],
           },
         ],
-        project: 'Learn an NPC combat policy as a decision tree from recorded play, then export it as rules.',
+        project:
+          'Label ragdoll events with the reaction that worked best, then train a tree that uses weight, impact point and time left.',
       },
     ],
   },
   {
     id: 'neural-networks',
     title: 'Neural networks',
-    tagline: 'From a single neuron to sequence models with memory.',
+    tagline: 'From one neuron to models with memory and attention.',
     modules: [
       {
         id: 'nn-basics',
-        number: 4,
-        title: 'Neural network basics',
+        number: 5,
+        title: 'Neural networks from scratch',
+        level: 'Intermediate',
         summary: 'How networks compute, and how backpropagation trains them.',
-        npcAngle:
-          'Neural nets are the building block of every learned policy, memory and dialogue model later on.',
+        npcAngle: 'The building block of every learned policy, memory and language model that follows.',
+        rqs: [],
+        sketches: [],
         topics: [
           {
-            title: 'The building blocks',
-            subtopics: ['Perceptron', 'Multilayer perceptron', 'Activation functions'],
+            title: 'Building blocks',
+            subtopics: ['The neuron', 'Multilayer perceptrons', 'Activation functions'],
           },
           {
             title: 'Backpropagation',
@@ -211,53 +308,50 @@ export const parts: Part[] = [
           },
           {
             title: 'Making training work',
-            subtopics: [
-              'Weight initialization',
-              'Optimizers: SGD, momentum, Adam',
-              'Normalization layers',
-              'Dropout',
-            ],
+            subtopics: ['Weight initialization', 'Optimizers: SGD, momentum, Adam', 'Normalization', 'Dropout'],
           },
         ],
-        project: 'Write a tiny autograd engine, then train an MLP with it.',
+        project: 'Write a tiny autograd engine and train a small network with it.',
       },
       {
-        id: 'training-practice',
-        number: 5,
+        id: 'pytorch',
+        number: 6,
         title: 'Training in practice with PyTorch',
+        level: 'Intermediate',
         summary: 'The everyday craft of building, training and debugging models.',
         npcAngle: 'The workflow you will use for every NPC model you train.',
+        rqs: [],
+        sketches: [],
         topics: [
           {
             title: 'PyTorch essentials',
-            subtopics: ['Tensors and devices', 'Modules and parameters', 'Datasets and data loaders'],
+            subtopics: ['Tensors and devices (CPU, CUDA, Apple MPS)', 'Modules and parameters', 'Datasets and data loaders'],
           },
           {
             title: 'The training loop',
             subtopics: ['Forward, loss, backward, step', 'Checkpoints', 'Learning rate schedules'],
           },
           {
-            title: 'Debugging models',
-            subtopics: [
-              'Overfit one batch first',
-              'Reading loss curves',
-              'Exploding and vanishing gradients',
-            ],
+            title: 'Debugging',
+            subtopics: ['Overfit one batch first', 'Reading loss curves', 'Exploding and vanishing gradients'],
           },
           {
             title: 'Experiments',
-            subtopics: ['Hyperparameter search', 'Tracking runs', 'Reproducibility and seeds'],
+            subtopics: ['Hyperparameter search', 'Tracking runs', 'Seeds and reproducibility'],
           },
         ],
-        project: 'Train a small network to imitate an NPC from recorded game states in PyTorch.',
+        project: 'Train a small network to imitate rule-based Mira, then measure where it disagrees with the rules.',
       },
       {
         id: 'sequence-models',
-        number: 6,
+        number: 7,
         title: 'Sequence models: RNNs, LSTMs and GRUs',
-        summary: 'Models that carry state over time.',
+        level: 'Intermediate',
+        summary: 'Models that carry a memory forward through time.',
         npcAngle:
-          'A recurrent hidden state is a cheap, constant-size memory: ideal for an NPC that remembers what just happened.',
+          'A recurrent hidden state is a fixed-size, very cheap memory of everything an NPC has seen.',
+        rqs: ['Q2'],
+        sketches: ['Sketch II', 'Sketch V'],
         topics: [
           {
             title: 'Recurrent networks',
@@ -269,21 +363,24 @@ export const parts: Part[] = [
           },
           {
             title: 'Sequence tasks',
-            subtopics: ['Sequence classification', 'Sequence-to-sequence', 'Character-level generation'],
+            subtopics: ['Classifying a sequence of events', 'Predicting the next event', 'Sequence-to-sequence'],
           },
           {
             title: 'Beyond classic RNNs',
             subtopics: ['1D convolutions for sequences', 'State space models in brief'],
           },
         ],
-        project: 'Give an NPC a GRU memory that predicts the player’s next move from recent history.',
+        project: 'Give Mira a GRU memory that reads her interaction history and picks her response.',
       },
       {
         id: 'transformers',
-        number: 7,
+        number: 8,
         title: 'Attention and Transformers',
-        summary: 'The architecture behind modern language models.',
-        npcAngle: 'Needed to understand, shrink and run small language models on-device.',
+        level: 'Intermediate',
+        summary: 'The architecture behind modern language and decision models.',
+        npcAngle: 'Needed to understand, adapt and shrink the encoder and language models you benchmarked.',
+        rqs: ['Q6'],
+        sketches: [],
         topics: [
           {
             title: 'Attention',
@@ -291,78 +388,117 @@ export const parts: Part[] = [
           },
           {
             title: 'The Transformer block',
-            subtopics: [
-              'Positional encodings',
-              'Residuals and layer norm',
-              'Feed-forward layers',
-              'Encoder vs. decoder',
-            ],
+            subtopics: ['Positional encodings', 'Residuals and layer norm', 'Feed-forward layers'],
+          },
+          {
+            title: 'Encoders and decoders',
+            subtopics: ['Encoder-only models (BERT family)', 'Decoder-only models (GPT family)', 'Encoder-decoder models'],
           },
           {
             title: 'Working with text',
-            subtopics: ['Tokenization and BPE', 'Embeddings', 'The KV cache'],
-          },
-          {
-            title: 'Cost',
-            subtopics: ['Why attention is quadratic', 'Efficient attention variants'],
+            subtopics: ['Tokenization and BPE', 'Embeddings', 'Why attention cost grows with length'],
           },
         ],
-        project: 'Build a tiny character-level Transformer and compare it with your RNN.',
+        project: 'Build a tiny Transformer and compare it with your GRU on the same event sequences.',
       },
     ],
   },
   {
-    id: 'language-models',
-    title: 'Language models',
-    tagline: 'Small models that can talk, and ways to make them fast.',
+    id: 'npc-decisions',
+    title: 'Models that decide, remember and speak',
+    tagline: 'The core of your thesis: reliable, memory-grounded NPC decisions with dialogue on top.',
     modules: [
       {
-        id: 'small-language-models',
-        number: 8,
-        title: 'Small language models',
-        summary: 'How language models generate text, and how to adapt small ones.',
+        id: 'encoders',
+        number: 9,
+        title: 'Typed decision models: encoders and classifiers',
+        level: 'Intermediate',
+        summary:
+          'Models that return a choice, a score or a probability that game code can use directly, like GLiClass and Laya.',
         npcAngle:
-          'Unscripted dialogue that reacts to game state, running locally with no server.',
+          'This is the decision engine of Mira and the ragdoll. Fine-tuning it is the most direct fix for the failures you found.',
+        rqs: ['Q6', 'Q1'],
+        sketches: ['Sketch I', 'Sketch II', 'Sketch III'],
+        topics: [
+          {
+            title: 'Embeddings',
+            subtopics: ['Sentence embeddings', 'Similarity search', 'Bi-encoders vs. cross-encoders'],
+          },
+          {
+            title: 'Text classification',
+            subtopics: ['Fine-tuning an encoder for classification', 'Multi-label and multi-task heads', 'Scoring a list of allowed actions'],
+          },
+          {
+            title: 'Zero-shot classification',
+            subtopics: [
+              'Natural language inference as a classifier',
+              'Label-description matching, the GLiClass approach',
+              'Why zero-shot models ignore details',
+            ],
+          },
+          {
+            title: 'Data for NPC decisions',
+            subtopics: [
+              'Turning game state into model input: text vs. numbers',
+              'Labeling with the simulation itself',
+              'Synthetic data and its pitfalls',
+            ],
+          },
+        ],
+        project:
+          'Fine-tune a small classifier on simulation-labeled ragdoll events and show it now reacts to weight and impact point.',
+      },
+      {
+        id: 'small-language-models',
+        number: 10,
+        title: 'Small language models',
+        level: 'Intermediate',
+        summary: 'How language models generate text, and how to adapt small ones such as Qwen3-0.6B and SmolLM2.',
+        npcAngle:
+          'Turns a chosen action into dialogue in the NPC’s voice, without being allowed to change the decision.',
+        rqs: ['Q6', 'Q2'],
+        sketches: ['Sketch II', 'Sketch III'],
         topics: [
           {
             title: 'Autoregressive generation',
-            subtopics: ['Next-token prediction', 'Greedy, temperature, top-k and top-p sampling', 'Stopping and length control'],
+            subtopics: ['Next-token prediction', 'Temperature, top-k and top-p', 'Why small models copy their prompt'],
           },
           {
             title: 'The small-model landscape',
-            subtopics: ['What "small" means in parameters and memory', 'Open small-model families', 'Scaling laws in brief'],
+            subtopics: ['Sizes, memory and speed', 'Open small-model families', 'Instruction vs. base models'],
           },
           {
             title: 'Adapting a model',
-            subtopics: ['Fine-tuning', 'LoRA and parameter-efficient tuning', 'Instruction tuning', 'Knowledge distillation'],
+            subtopics: ['Prompting with game state', 'Fine-tuning and LoRA', 'Distillation from a larger model'],
           },
           {
             title: 'Controlling output',
             subtopics: [
-              'Prompting with game state',
-              'Persona and lore consistency',
-              'Constrained and structured output',
+              'Structured output and constrained decoding',
+              'Keeping persona and lore consistent',
               'Guardrails for NPC speech',
             ],
           },
         ],
-        project: 'Fine-tune a small model to speak as one NPC and answer from a game-state prompt.',
+        project: 'LoRA fine-tune a small model to write Mira’s lines so it stops copying the prompt.',
       },
       {
         id: 'non-autoregressive',
-        number: 9,
+        number: 11,
         title: 'Non-autoregressive and fast generation',
+        level: 'Advanced',
         summary: 'Generating many tokens at once instead of one at a time.',
-        npcAngle:
-          'One token per step is often too slow for a game frame. Parallel generation cuts latency.',
+        npcAngle: 'Word-by-word generation dominates dialogue latency. Parallel generation attacks it directly.',
+        rqs: ['Q1'],
+        sketches: ['Sketch II'],
         topics: [
           {
             title: 'Why autoregression is slow',
-            subtopics: ['Sequential decoding', 'Latency vs. throughput'],
+            subtopics: ['Sequential decoding', 'Latency vs. throughput', 'The KV cache'],
           },
           {
             title: 'Non-autoregressive models',
-            subtopics: ['Parallel decoding', 'Masked language models', 'Iterative refinement', 'The multimodality problem'],
+            subtopics: ['Parallel decoding', 'Masked language models', 'Iterative refinement'],
           },
           {
             title: 'Diffusion for text',
@@ -370,24 +506,91 @@ export const parts: Part[] = [
           },
           {
             title: 'Hybrid speedups',
-            subtopics: ['Speculative decoding', 'Draft and verify', 'Picking a method for a game'],
+            subtopics: ['Speculative decoding', 'Short barks vs. full dialogue'],
           },
         ],
-        project: 'Compare autoregressive and parallel generation for short NPC barks on speed and quality.',
+        project: 'Compare autoregressive and parallel generation for short NPC lines on speed and quality.',
+      },
+      {
+        id: 'reliability',
+        number: 12,
+        title: 'Reliable decisions: confidence and fallback',
+        level: 'Advanced',
+        summary: 'Knowing when a model’s answer can be trusted, and when the game should use a script instead.',
+        npcAngle:
+          'Mira’s confidence came from hand-written rules. Here you learn to measure real confidence and set a fallback threshold.',
+        rqs: ['Q5'],
+        sketches: ['Sketch I', 'Sketch II'],
+        topics: [
+          {
+            title: 'Calibration',
+            subtopics: ['What calibrated confidence means', 'Reliability diagrams and ECE', 'Temperature scaling'],
+          },
+          {
+            title: 'Uncertainty',
+            subtopics: ['Model vs. data uncertainty', 'Ensembles and dropout as estimates', 'Detecting unfamiliar inputs'],
+          },
+          {
+            title: 'Acting safely',
+            subtopics: [
+              'Restricting choices to allowed actions',
+              'Thresholds and abstention',
+              'Timeouts and graceful fallback',
+            ],
+          },
+          {
+            title: 'Testing behavior',
+            subtopics: ['Consistency test suites', 'Scenario tests from game history', 'Measuring decision quality, not just accuracy'],
+          },
+        ],
+        project: 'Calibrate your fine-tuned Mira classifier and pick a fallback threshold from a reliability diagram.',
+      },
+      {
+        id: 'memory',
+        number: 13,
+        title: 'Memory-grounded NPCs',
+        level: 'Advanced',
+        summary: 'Giving a model the right slice of history and world state so its decisions follow what happened.',
+        npcAngle: 'The failure that motivates your thesis: decisions that ignore memory. This module tackles it head on.',
+        rqs: ['Q2'],
+        sketches: ['Sketch II', 'Sketch V'],
+        topics: [
+          {
+            title: 'Representing memory',
+            subtopics: ['Event logs vs. summary state', 'Counters, traits and relationship scores', 'Recurrent state vs. prompt context'],
+          },
+          {
+            title: 'Choosing what to remember',
+            subtopics: ['Recency, importance and relevance', 'Retrieval of past events', 'Summarizing long histories'],
+          },
+          {
+            title: 'Grounding decisions',
+            subtopics: ['Putting history, state and allowed actions together', 'Changing worlds and stale memories', 'Shared memory across NPCs'],
+          },
+          {
+            title: 'Evaluating consistency',
+            subtopics: ['Counterfactual histories', 'Contradiction checks', 'Consistency over many turns'],
+          },
+        ],
+        project:
+          'Make Mira treat the regular, the thief and the friend who stole differently, and prove it over a 50-turn test.',
       },
     ],
   },
   {
     id: 'reinforcement-learning',
-    title: 'Reinforcement learning',
-    tagline: 'Agents that learn by acting in a world.',
+    title: 'Learning by acting',
+    tagline: 'Reinforcement learning, from grid worlds to physically simulated characters.',
     modules: [
       {
         id: 'rl-foundations',
-        number: 10,
-        title: 'RL foundations',
-        summary: 'Learning from reward, step by step, without a teacher.',
-        npcAngle: 'NPCs can learn behavior by playing the game instead of being scripted.',
+        number: 14,
+        title: 'Reinforcement learning foundations',
+        level: 'Intermediate',
+        summary: 'Learning from reward, step by step, without labeled answers.',
+        npcAngle: 'Lets NPCs learn behavior by playing the game instead of being scripted.',
+        rqs: ['Q3'],
+        sketches: ['Sketch III'],
         topics: [
           {
             title: 'The RL problem',
@@ -399,22 +602,24 @@ export const parts: Part[] = [
           },
           {
             title: 'Learning from experience',
-            subtopics: ['Monte Carlo methods', 'Temporal-difference learning', 'Q-learning and SARSA'],
+            subtopics: ['Monte Carlo methods', 'Temporal-difference learning', 'Q-learning'],
           },
           {
             title: 'Exploration',
             subtopics: ['Epsilon-greedy', 'Multi-armed bandits', 'Exploration vs. exploitation'],
           },
         ],
-        project: 'Train a tabular Q-learning NPC to navigate and forage in a grid world.',
+        project: 'Train a bandit that picks the adaptive boss’s counters from the player’s habits.',
       },
       {
         id: 'deep-rl',
-        number: 11,
+        number: 15,
         title: 'Deep RL and decision models',
+        level: 'Advanced',
         summary: 'Neural policies, learning from demonstrations, and RL framed as sequence modeling.',
-        npcAngle:
-          'Learned policies for NPCs that adapt to the player, and decision models trained from logged play.',
+        npcAngle: 'Policies that read game numbers directly, with no sentence in between.',
+        rqs: ['Q1', 'Q6'],
+        sketches: ['Sketch I', 'Sketch III'],
         topics: [
           {
             title: 'Value-based deep RL',
@@ -426,124 +631,231 @@ export const parts: Part[] = [
           },
           {
             title: 'Learning from data',
-            subtopics: [
-              'Imitation learning and behavior cloning',
-              'Offline RL',
-              'Decision Transformers: RL as sequence modeling',
-            ],
+            subtopics: ['Imitation learning and behavior cloning', 'Offline RL', 'Decision Transformers'],
           },
           {
-            title: 'Game-specific concerns',
-            subtopics: [
-              'Reward shaping and reward hacking',
-              'Self-play and multi-agent RL',
-              'Keeping behavior fun, not just optimal',
-            ],
+            title: 'Game concerns',
+            subtopics: ['Reward shaping and reward hacking', 'Self-play', 'Fun, not just optimal'],
           },
         ],
-        project: 'Train an NPC with PPO in a small game environment, then distill it into a tiny policy.',
+        project: 'Train a PPO policy that chooses the ragdoll’s reaction from the event’s raw numbers.',
+      },
+      {
+        id: 'physics-control',
+        number: 16,
+        title: 'Physics-driven characters',
+        level: 'Advanced',
+        summary: 'Learned control for active ragdolls, and how it compares with picking from a list.',
+        npcAngle:
+          'Your open question: generating reactions with learned control instead of choosing one of seven.',
+        rqs: ['Q1', 'Q6'],
+        sketches: ['Sketch I'],
+        topics: [
+          {
+            title: 'Simulated bodies',
+            subtopics: ['Rigid bodies, joints and motors', 'PD control and stiffness', 'Active ragdolls'],
+          },
+          {
+            title: 'Learning continuous control',
+            subtopics: ['Continuous action spaces', 'RL for balance and recovery', 'Training in Unity with ML-Agents'],
+          },
+          {
+            title: 'Learning from motion',
+            subtopics: ['Imitating reference motion', 'Reward design for natural movement'],
+          },
+          {
+            title: 'Differentiable simulation',
+            subtopics: ['Gradients through physics', 'When it beats RL', 'Its limits with contacts'],
+          },
+        ],
+        project: 'Train a small policy that outputs motor targets for one reaction, and compare it with the decision-model version.',
+      },
+    ],
+  },
+  {
+    id: 'adaptive-worlds',
+    title: 'Adaptive worlds',
+    tagline: 'Games that change with the player while keeping their history consistent.',
+    modules: [
+      {
+        id: 'player-modeling',
+        number: 17,
+        title: 'Player modeling and game directors',
+        level: 'Intermediate',
+        summary: 'Reading how someone plays, and adjusting encounters and pacing in response.',
+        npcAngle: 'The decision layer above single NPCs: the system that decides when the world should change.',
+        rqs: ['Q3', 'Q4'],
+        sketches: ['Sketch III'],
+        topics: [
+          {
+            title: 'Player modeling',
+            subtopics: ['Telemetry and features', 'Clustering play styles', 'Predicting player behavior'],
+          },
+          {
+            title: 'Dynamic difficulty',
+            subtopics: ['Flow and challenge targets', 'Difficulty adjustment methods', 'Fairness and readable counters'],
+          },
+          {
+            title: 'Game directors',
+            subtopics: ['Pacing and encounter design', 'Budgets for adaptation', 'Respecting world rules and history'],
+          },
+          {
+            title: 'Testing adaptation',
+            subtopics: ['Bot players with habits', 'What bots can and cannot tell you'],
+          },
+        ],
+        project: 'Replace the boss’s rule-based director with a learned player model and rerun your bot study.',
+      },
+      {
+        id: 'procedural',
+        number: 18,
+        title: 'Evolution and procedural generation',
+        level: 'Intermediate',
+        summary: 'Search and evolution as tools for content and populations that change over time.',
+        npcAngle: 'Enemy populations that adapt across playthroughs, and worlds generated to fit the player.',
+        rqs: ['Q3'],
+        sketches: ['Sketch IV', 'Sketch V'],
+        topics: [
+          {
+            title: 'Evolutionary algorithms',
+            subtopics: ['Genomes, fitness and selection', 'Mutation and crossover', 'Neuroevolution'],
+          },
+          {
+            title: 'Procedural generation',
+            subtopics: ['Noise and grammars', 'Search-based generation', 'Constraint satisfaction'],
+          },
+          {
+            title: 'Learned generation',
+            subtopics: ['Generating content with models', 'Keeping generated content playable'],
+          },
+          {
+            title: 'Agents in simulations',
+            subtopics: ['Multi-agent simulation', 'Learned vs. rule-based routing'],
+          },
+        ],
+        project: 'Add neuroevolution to your predator–prey simulation so behavior evolves, not just traits.',
       },
     ],
   },
   {
     id: 'on-device',
-    title: 'On-device AI',
-    tagline: 'Making models small and fast enough to ship inside a game.',
+    title: 'Running on the player’s device',
+    tagline: 'Shrinking models and fitting them inside a game frame.',
     modules: [
       {
         id: 'efficient-models',
-        number: 12,
+        number: 19,
         title: 'Efficient models',
-        summary: 'Shrinking models while keeping what matters.',
-        npcAngle: 'Every model has to fit next to rendering, physics and audio in one frame.',
+        level: 'Advanced',
+        summary: 'Making models smaller and faster while keeping what matters.',
+        npcAngle: 'Laya was 1.8 s on CPU. This is how a model goes from too slow to fits the budget.',
+        rqs: ['Q1'],
+        sketches: ['Sketch I', 'Sketch II'],
         topics: [
           {
             title: 'Measuring cost',
-            subtopics: ['Parameters, FLOPs and memory', 'Latency profiling', 'CPU, GPU and NPU differences'],
+            subtopics: ['Parameters, FLOPs and memory', 'Latency: medians and tail percentiles', 'CPU, GPU and NPU'],
           },
           {
             title: 'Quantization',
-            subtopics: ['Int8 and 4-bit', 'Post-training quantization', 'Quantization-aware training'],
+            subtopics: ['8-bit and 4-bit weights', 'Post-training quantization', 'Quantization-aware training'],
           },
           {
             title: 'Other compression',
-            subtopics: ['Pruning', 'Distillation for size', 'Efficient small architectures'],
+            subtopics: ['Knowledge distillation', 'Pruning', 'Small architectures by design'],
           },
         ],
-        project: 'Quantize and distill an earlier model and chart size, speed and accuracy.',
+        project: 'Distill and quantize your Mira classifier, and chart size, speed and decision quality.',
       },
       {
         id: 'deployment',
-        number: 13,
-        title: 'Deployment runtimes',
-        summary: 'Getting a trained model running in a game engine, browser or phone.',
-        npcAngle: 'The bridge from a notebook to a shipped NPC.',
+        number: 20,
+        title: 'Running models inside a game',
+        level: 'Advanced',
+        summary: 'From a trained model to inference inside Unity, the browser or a phone.',
+        npcAngle: 'Where response time, memory use and frame times are actually measured.',
+        rqs: ['Q1'],
+        sketches: ['Sketch I', 'Sketch II'],
         topics: [
           {
-            title: 'Model formats',
-            subtopics: ['Exporting to ONNX', 'GGUF and llama.cpp', 'Core ML and LiteRT'],
-          },
-          {
-            title: 'Runtimes',
-            subtopics: ['ONNX Runtime', 'Running in the browser with WebGPU', 'Mobile runtimes'],
+            title: 'Formats and runtimes',
+            subtopics: ['Exporting to ONNX', 'ONNX Runtime', 'GGUF, llama.cpp and Ollama'],
           },
           {
             title: 'Game engines',
-            subtopics: ['Unity inference options', 'Unreal neural network engine', 'Custom C++ inference'],
+            subtopics: ['Unity Inference Engine (formerly Sentis)', 'Unreal’s neural network engine', 'Calling a local model server'],
           },
           {
             title: 'Integration',
-            subtopics: ['Async and batched inference', 'Threading and frame scheduling', 'Fallbacks when a model is slow'],
+            subtopics: ['Async inference off the main thread', 'Running once per event, not every frame', 'Timeouts and fallbacks'],
+          },
+          {
+            title: 'Local vs. cloud',
+            subtopics: ['Latency, cost and privacy', 'Handling delay and lost connections'],
           },
         ],
-        project: 'Run one of your models live in the browser and drive an on-screen character with it.',
+        project: 'Run your fine-tuned classifier inside Unity and measure its effect on frame times under load.',
       },
     ],
   },
   {
-    id: 'capstone',
-    title: 'Capstone: dynamic NPCs',
-    tagline: 'Putting it all together, and turning it into research.',
+    id: 'research',
+    title: 'Research and capstone',
+    tagline: 'Turning prototypes into evidence, and into a thesis.',
     modules: [
       {
-        id: 'npc-architecture',
-        number: 14,
-        title: 'Designing a learning NPC',
-        summary: 'An architecture that combines classic game AI with learned models.',
-        npcAngle: 'This is the target system the whole course builds toward.',
+        id: 'research-methods',
+        number: 21,
+        title: 'Research methods for game AI',
+        level: 'Intermediate',
+        summary: 'Designing experiments and player studies that answer your questions convincingly.',
+        npcAngle: 'How you will show that a model is better, not just different.',
+        rqs: ['Q4', 'Q1'],
+        sketches: ['Sketch III'],
         topics: [
           {
-            title: 'The NPC loop',
-            subtopics: ['Perception', 'Memory', 'Decision', 'Action', 'Dialogue'],
+            title: 'Experiments',
+            subtopics: ['Baselines and ablations', 'Seeds, repeats and variance', 'Reporting latency fairly'],
           },
           {
-            title: 'Hybrid control',
-            subtopics: ['Learned models inside behavior trees', 'Designer overrides', 'Safety rails'],
+            title: 'Statistics for comparisons',
+            subtopics: ['Confidence intervals', 'Significance tests', 'Effect sizes'],
           },
           {
-            title: 'Evaluating "dynamic"',
-            subtopics: ['Variety and believability metrics', 'Playtesting', 'Performance budgets'],
-          },
-        ],
-        project: 'Design document for your NPC: which model goes where, and its budget.',
-      },
-      {
-        id: 'capstone-build',
-        number: 15,
-        title: 'Capstone build and research skills',
-        summary: 'Build the NPC, then write it up the way a researcher would.',
-        npcAngle: 'A finished demo plus a write-up you can show in MS applications.',
-        topics: [
-          {
-            title: 'The build',
-            subtopics: ['An RL or decision-model policy', 'A recurrent memory', 'Small-model dialogue', 'Running fully on-device'],
+            title: 'Player studies',
+            subtopics: ['Within- vs. between-subjects designs', 'Questionnaires for enjoyment and believability', 'Ethics and consent'],
           },
           {
             title: 'Research skills',
-            subtopics: ['Reading papers efficiently', 'Reproducing a result', 'Designing ablations', 'Writing up findings'],
+            subtopics: ['Reading papers efficiently', 'Reproducing a result', 'Writing up findings'],
           },
         ],
-        project: 'Ship a playable demo with an on-device NPC, plus a short paper-style report.',
+        project: 'Write a study plan comparing adaptive and scripted bosses, with sample size and analysis.',
+      },
+      {
+        id: 'capstone',
+        number: 22,
+        title: 'Capstone: an NPC that remembers and adapts',
+        level: 'Advanced',
+        summary: 'One prototype, rebuilt with everything above and evaluated like a thesis chapter.',
+        npcAngle: 'The end goal: an on-device NPC measured on latency, consistency and adaptability.',
+        rqs: ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6'],
+        sketches: ['Sketch I', 'Sketch II'],
+        topics: [
+          {
+            title: 'The build',
+            subtopics: ['A fine-tuned, calibrated decision model', 'Memory-grounded inputs', 'Small-model dialogue', 'Rules as fallback'],
+          },
+          {
+            title: 'The evaluation',
+            subtopics: ['Latency against a 200 ms budget', 'Behavioral consistency tests', 'Adaptability across sessions'],
+          },
+          {
+            title: 'The write-up',
+            subtopics: ['A short paper-style report', 'A demo for your applications'],
+          },
+        ],
+        project: 'Ship a playable on-device NPC and a paper-style report that answers at least two of Q1–Q6.',
       },
     ],
   },
