@@ -89,31 +89,52 @@ export const parts: Part[] = [
           {
             title: 'What AI and ML are',
             subtopics: [
-              'Rules vs. learning from examples',
+              'What counts as intelligence',
+              'AI, ML and deep learning: circles inside circles',
+              'Writing rules vs. learning from examples',
               'Models, parameters and training in plain words',
-              'The main families: classical ML, neural nets, language models, RL',
+              'The learning loop: guess, check, adjust',
+              'Training vs. using a model',
+              'The main families of machine learning',
+              'Myths and limits',
+              'Check yourself',
             ],
           },
           {
             title: 'Classic game AI, your baseline',
             subtopics: [
+              'Fun first: what game AI is for',
+              'Seeing and moving: senses and pathfinding',
               'Finite state machines',
               'Behavior trees',
               'Utility AI and scoring',
               'Goal-oriented action planning (GOAP)',
+              'Choosing an architecture, and where each one breaks',
+              'Check yourself',
             ],
           },
           {
             title: 'Where learned models fit',
             subtopics: [
-              'Decisions, memory, reactions and dialogue as separate jobs',
+              'An NPC is a bundle of jobs',
+              'Matching each job to a kind of model',
               'Hybrid designs: models inside a scripted loop',
               'Rules as a safety fallback',
+              'When not to use a model',
+              'Check yourself',
             ],
           },
           {
             title: 'The constraints',
-            subtopics: ['Frame budgets and latency', 'Memory and VRAM', 'Determinism and testing'],
+            subtopics: [
+              'Frame budgets and latency',
+              'Thinking across frames',
+              'Memory and VRAM',
+              'Many NPCs at once',
+              'Determinism and testing',
+              'The scorecard every model must pass',
+              'Check yourself',
+            ],
           },
         ],
         project: 'Rebuild rule-based Mira as a utility-AI NPC. It becomes the baseline every model must beat.',
@@ -135,6 +156,7 @@ export const parts: Part[] = [
               'Python refresher for a JS/TS developer',
               'Virtual environments and packages',
               'Jupyter notebooks',
+              'Where Python fits: training vs. real-time inference',
             ],
           },
           {
@@ -209,53 +231,115 @@ export const parts: Part[] = [
       {
         id: 'ml-fundamentals',
         number: 3,
-        title: 'How machines learn',
+        title: 'How machines learn: the classic ML toolkit',
         level: 'Beginner',
-        summary: 'The core loop of learning from data, and how to tell whether it worked.',
+        summary:
+          'The core loop of learning from data, and the standard models every ML course teaches: regression, classification and unsupervised learning, built from scratch and then with scikit-learn.',
         npcAngle:
-          'Every NPC model, from a decision tree to a language model, is trained and judged with this loop.',
+          'Every NPC model, from a decision tree to a language model, is trained and judged with this loop. These simple models are also your first baselines.',
         rqs: ['Q1', 'Q6'],
-        sketches: [],
+        sketches: ['Sketch II', 'Sketch III'],
         topics: [
           {
             title: 'Framing problems',
             subtopics: [
-              'Supervised, unsupervised and reinforcement learning',
-              'Regression vs. classification',
+              'Supervised, unsupervised, semi-supervised and reinforcement learning',
+              'Regression vs. classification vs. clustering',
               'Features and labels from game state',
+              'Parametric vs. non-parametric models',
             ],
           },
           {
-            title: 'Training',
-            subtopics: ['Loss functions', 'Gradient descent', 'Learning rate', 'Linear and logistic regression'],
+            title: 'Data preparation and features',
+            subtopics: [
+              'Feature engineering',
+              'Scaling: standardization and normalization',
+              'Encoding categories: one-hot and ordinal',
+              'Missing values and outliers',
+              'Data leakage',
+            ],
+          },
+          {
+            title: 'How training works',
+            subtopics: [
+              'Loss functions: MSE, MAE, log loss, hinge',
+              'Gradient descent: batch, stochastic, mini-batch',
+              'Learning rate and convergence',
+              'Closed-form solutions (normal equation) vs. iterative training',
+            ],
+          },
+          {
+            title: 'Regression models',
+            subtopics: [
+              'Simple and multiple linear regression',
+              'Polynomial regression',
+              'Ridge (L2), Lasso (L1) and Elastic Net',
+              'Support vector regression',
+              'k-NN regression',
+              'Reading coefficients and residuals',
+            ],
+          },
+          {
+            title: 'Classification models',
+            subtopics: [
+              'Logistic regression, binary and multiclass (softmax)',
+              'The perceptron',
+              'k-nearest neighbors and distance metrics',
+              'Naive Bayes: Gaussian, multinomial, Bernoulli',
+              'Linear and quadratic discriminant analysis (LDA, QDA)',
+              'Support vector machines, margins and the kernel trick',
+              'One-vs-rest and one-vs-one for many classes',
+            ],
+          },
+          {
+            title: 'Unsupervised learning',
+            subtopics: [
+              'k-means clustering and choosing k',
+              'Hierarchical clustering',
+              'DBSCAN',
+              'Gaussian mixture models and EM',
+              'PCA for dimensionality reduction',
+              't-SNE and UMAP for visualization',
+              'Anomaly detection basics',
+            ],
           },
           {
             title: 'Generalization',
             subtopics: [
               'Train, validation and test splits',
               'Overfitting and underfitting',
-              'Bias and variance',
+              'The bias–variance trade-off',
               'Regularization',
+              'Learning curves',
+              'Cross-validation: k-fold and stratified',
+              'Hyperparameter tuning: grid and random search',
             ],
           },
           {
             title: 'Evaluation',
             subtopics: [
-              'Accuracy, precision, recall, F1',
+              'Regression: MSE, RMSE, MAE, R²',
+              'Classification: accuracy, precision, recall, F1',
               'Confusion matrices',
-              'Class imbalance',
+              'ROC and precision–recall curves, AUC',
+              'Class imbalance and resampling',
               'Baselines: always compare with something simple',
             ],
           },
+          {
+            title: 'Working with scikit-learn',
+            subtopics: ['The fit / predict pattern', 'Pipelines and preprocessing', 'Saving and loading models'],
+          },
         ],
-        project: 'Predict whether a player will steal again from their history, using logistic regression.',
+        project:
+          'Build linear and logistic regression from scratch in NumPy, then compare logistic regression, k-NN, naive Bayes and an SVM in scikit-learn on predicting whether a player will steal from Mira again. Cluster boss-fight logs into play styles with k-means.',
       },
       {
         id: 'decision-models',
         number: 4,
-        title: 'Classical decision models',
+        title: 'Classical decision models: trees and ensembles',
         level: 'Beginner',
-        summary: 'Small, fast, explainable models that make choices from features.',
+        summary: 'Decision trees and their ensembles: the strongest classic models on tabular game data.',
         npcAngle:
           'A decision tree runs in microseconds and reads like a behavior tree. It is the cheapest learned decision-maker.',
         rqs: ['Q1', 'Q6'],
@@ -263,19 +347,24 @@ export const parts: Part[] = [
         topics: [
           {
             title: 'Decision trees',
-            subtopics: ['Splitting by Gini and entropy', 'Depth and pruning', 'Reading a tree as rules'],
+            subtopics: ['Splitting by Gini and entropy', 'Regression trees', 'Depth and pruning', 'Reading a tree as rules'],
           },
           {
             title: 'Ensembles',
-            subtopics: ['Random forests', 'Gradient boosting', 'Trading size for accuracy'],
+            subtopics: [
+              'Bagging and random forests',
+              'Boosting: AdaBoost',
+              'Gradient boosting: XGBoost, LightGBM, CatBoost',
+              'Trading size for accuracy',
+            ],
           },
           {
-            title: 'Other compact models',
-            subtopics: ['k-nearest neighbors', 'Naive Bayes', 'Support vector machines in brief'],
+            title: 'Explaining decisions',
+            subtopics: ['Feature importance', 'SHAP values', 'Why designers want explainable NPCs'],
           },
           {
-            title: 'Unsupervised tools',
-            subtopics: ['k-means clustering', 'PCA', 'Clustering player styles'],
+            title: 'Trees in a game',
+            subtopics: ['Exporting a tree as plain code', 'Model size and speed', 'Combining a tree with hand-written rules'],
           },
         ],
         project:
@@ -768,26 +857,93 @@ export const parts: Part[] = [
         project: 'Distill and quantize your Mira classifier, and chart size, speed and decision quality.',
       },
       {
-        id: 'deployment',
+        id: 'languages',
         number: 20,
+        title: 'Beyond Python: languages and runtimes for real-time AI',
+        level: 'Advanced',
+        summary:
+          'Python trains the model; C++, C#, Rust or the browser runs it. How a model leaves Python and which language runs it where.',
+        npcAngle:
+          'A game loop has no Python in it. Your NPC’s model has to run in the engine’s own language, in the same process, inside the frame.',
+        rqs: ['Q1', 'Q6'],
+        sketches: ['Sketch I', 'Sketch II'],
+        topics: [
+          {
+            title: 'The two-language pattern',
+            subtopics: [
+              'Why Python is slow but still wins for training',
+              'Training in Python, inference in a compiled runtime',
+              'Where time really goes: interpreter, copies, kernels',
+              'Out-of-process servers (Ollama) vs. in-process inference',
+            ],
+          },
+          {
+            title: 'Leaving Python: model formats',
+            subtopics: [
+              'torch.export and exporting to ONNX',
+              'GGUF for language models',
+              'ExecuTorch .pte files for mobile and edge',
+              'Checking the exported model matches the original',
+            ],
+          },
+          {
+            title: 'C++: the industry default',
+            subtopics: [
+              'ONNX Runtime C++ API',
+              'llama.cpp for small language models',
+              'LibTorch and ExecuTorch',
+              'TensorRT and vendor SDKs such as NVIDIA’s in-game inference SDK',
+            ],
+          },
+          {
+            title: 'C# and game engines',
+            subtopics: [
+              'Unity Sentis / Inference Engine from C#',
+              'Burst CPU vs. GPU compute inference',
+              'Unreal’s Neural Network Engine (NNE) runtimes',
+            ],
+          },
+          {
+            title: 'Rust, Mojo and the browser',
+            subtopics: [
+              'Rust: Candle and Burn',
+              'Mojo: Python-like syntax compiled for speed',
+              'JavaScript: ONNX Runtime Web, Transformers.js and WebLLM on WebGPU',
+            ],
+          },
+          {
+            title: 'Under the hood',
+            subtopics: [
+              'What a GPU kernel is',
+              'CUDA and Triton in brief',
+              'Memory layout, batching and threading',
+            ],
+          },
+        ],
+        project:
+          'Export the Mira classifier from PyTorch to ONNX, run it from C# and from C++, and get each decision under 5 ms on the CPU.',
+      },
+      {
+        id: 'deployment',
+        number: 21,
         title: 'Running models inside a game',
         level: 'Advanced',
-        summary: 'From a trained model to inference inside Unity, the browser or a phone.',
+        summary: 'Wiring inference into a live game loop, and measuring what it costs the frame.',
         npcAngle: 'Where response time, memory use and frame times are actually measured.',
         rqs: ['Q1'],
         sketches: ['Sketch I', 'Sketch II'],
         topics: [
           {
-            title: 'Formats and runtimes',
-            subtopics: ['Exporting to ONNX', 'ONNX Runtime', 'GGUF, llama.cpp and Ollama'],
-          },
-          {
-            title: 'Game engines',
-            subtopics: ['Unity Inference Engine (formerly Sentis)', 'Unreal’s neural network engine', 'Calling a local model server'],
+            title: 'Frame budgets',
+            subtopics: ['16.7 ms at 60 fps, and who else needs it', 'Frame-time profiling in Unity', 'Warm-up and first-run stalls'],
           },
           {
             title: 'Integration',
-            subtopics: ['Async inference off the main thread', 'Running once per event, not every frame', 'Timeouts and fallbacks'],
+            subtopics: ['Async inference off the main thread', 'Running once per event, not every frame', 'Spreading work across frames', 'Timeouts and fallbacks'],
+          },
+          {
+            title: 'Sharing the hardware',
+            subtopics: ['GPU contention with rendering', 'VRAM budgets', 'Testing under CPU and GPU load'],
           },
           {
             title: 'Local vs. cloud',
@@ -805,7 +961,7 @@ export const parts: Part[] = [
     modules: [
       {
         id: 'research-methods',
-        number: 21,
+        number: 22,
         title: 'Research methods for game AI',
         level: 'Intermediate',
         summary: 'Designing experiments and player studies that answer your questions convincingly.',
@@ -834,7 +990,7 @@ export const parts: Part[] = [
       },
       {
         id: 'capstone',
-        number: 22,
+        number: 23,
         title: 'Capstone: an NPC that remembers and adapts',
         level: 'Advanced',
         summary: 'One prototype, rebuilt with everything above and evaluated like a thesis chapter.',
