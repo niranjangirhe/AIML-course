@@ -1,3 +1,6 @@
+import { Link } from 'react-router-dom'
+import { modulePath, topicKey, topicPath } from '../lib/course'
+import { useProgress } from '../hooks/useProgress'
 import {
   allModules,
   course,
@@ -14,17 +17,27 @@ function modulesFor(rq: string) {
 }
 
 function ModuleCard({ module }: { module: Module }) {
+  const { isDone, count } = useProgress()
+  const done = count(module.topics.map((t) => topicKey(module, t)))
   return (
     <article className="module" id={module.id}>
       <header className="module-head">
         <span className="module-num">{String(module.number).padStart(2, '0')}</span>
         <div>
-          <h3>{module.title}</h3>
+          <h3>
+            <Link to={modulePath(module)} className="module-title-link">
+              {module.title}
+            </Link>
+          </h3>
           <p className="module-summary">{module.summary}</p>
         </div>
         <div className="module-meta">
           <span className={`level level-${module.level.toLowerCase()}`}>{module.level}</span>
-          <span className="badge">Coming soon</span>
+          {done > 0 && (
+            <span className="badge">
+              {done}/{module.topics.length} done
+            </span>
+          )}
         </div>
       </header>
 
@@ -50,7 +63,12 @@ function ModuleCard({ module }: { module: Module }) {
       <div className="topics">
         {module.topics.map((topic) => (
           <section key={topic.title} className="topic">
-            <h4>{topic.title}</h4>
+            <h4>
+              <Link to={topicPath(module, topic)}>
+                {isDone(topicKey(module, topic)) && <span className="done-mark">✓ </span>}
+                {topic.title}
+              </Link>
+            </h4>
             <ul>
               {topic.subtopics.map((s) => (
                 <li key={s}>{s}</li>
@@ -64,6 +82,10 @@ function ModuleCard({ module }: { module: Module }) {
         <span className="project-label">Hands-on</span>
         {module.project}
       </p>
+
+      <Link to={modulePath(module)} className="module-open">
+        Open module {module.number} →
+      </Link>
     </article>
   )
 }
@@ -191,7 +213,7 @@ export default function Home() {
           </section>
         ))}
 
-        <footer className="footer">Lessons will be added module by module, in order.</footer>
+        <footer className="footer">Lessons are added module by module. Topics marked “Coming soon” have an outline only.</footer>
       </main>
     </div>
   )
