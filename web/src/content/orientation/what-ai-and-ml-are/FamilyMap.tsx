@@ -9,9 +9,9 @@ const rows = [
     name: 'Supervised',
     sub: 'examples + answers',
     cells: [
-      { text: 'Decision tree: will this customer steal from Mira again?', mine: false },
+      { text: 'Decision tree: is this email spam?', mine: false },
       { text: 'Face unlock; recognizing a player’s gesture', mine: false },
-      { text: 'Tagging what a player said as a threat, a haggle or a greeting', mine: true },
+      { text: 'Tagging what a player said as a threat, a question or a greeting', mine: true },
     ],
   },
   {

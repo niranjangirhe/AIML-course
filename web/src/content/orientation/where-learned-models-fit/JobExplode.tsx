@@ -18,8 +18,8 @@ const jobs: Job[] = [
     icon: '👁',
     name: 'Perceive',
     question: 'What just happened?',
-    rules: 'If the text contains “cheap” and “dagger”, tag it as a weapon request.',
-    learned: 'A small classifier reads “got anything sharp and not too pricey?” and tags it weapon request, 92% sure.',
+    rules: 'If the text contains “let” and “through”, tag it as an entry request.',
+    learned: 'A small classifier reads “mind if I slip past, friend?” and tags it entry request, 92% sure.',
     verdict: 'model',
     note: 'Players phrase things a thousand ways. Learned models shine at messy input.',
   },
@@ -28,18 +28,18 @@ const jobs: Job[] = [
     icon: '🧠',
     name: 'Remember',
     question: 'Have I met them? What happened?',
-    rules: 'Look up the player’s ID in a table: visits = 3, stole = yes.',
-    learned: 'Find past moments that feel similar to now (“the hooded one who haggled last winter”).',
+    rules: 'Look up the player’s ID in the guard’s ledger: visits = 3, wanted = no.',
+    learned: 'Find past moments that feel similar to now (“the hooded one who tried a bribe last winter”).',
     verdict: 'either',
-    note: 'Hard facts (stole = yes) belong in a table. Fuzzy recall can use a model.',
+    note: 'Hard facts (wanted = yes) belong in a table. Fuzzy recall can use a model.',
   },
   {
     id: 'decide',
     icon: '⚖️',
     name: 'Decide',
     question: 'What should I do about it?',
-    rules: 'Behavior tree: thief? → refuse. Else serve.',
-    learned: 'A decision model weighs mood, memory and the request and picks “serve, but watch closely”.',
+    rules: 'Behavior tree: wanted? → arrest. Else let through.',
+    learned: 'A decision model weighs mood, memory and the request and picks “let through, but follow them”.',
     verdict: 'either',
     note: 'Learned decisions adapt; rules guarantee. Your thesis lives exactly here.',
   },
@@ -48,8 +48,8 @@ const jobs: Job[] = [
     icon: '🏃',
     name: 'Move & react',
     question: 'How does my body respond?',
-    rules: 'Play the “walk to counter” animation; A* finds the route.',
-    learned: 'A physics policy keeps Mira balanced when a customer bumps her (Sketch I style).',
+    rules: 'Play the “step into the gateway” animation; A* finds the route.',
+    learned: 'A physics policy keeps the guard balanced when the player shoves past (Sketch I style).',
     verdict: 'either',
     note: 'Routes are solved by A*. Physical reactions are where learned control helps.',
   },
@@ -58,8 +58,8 @@ const jobs: Job[] = [
     icon: '💬',
     name: 'Speak',
     question: 'What do I say?',
-    rules: 'Pick one of 20 pre-written lines: “Daggers are on the left wall.”',
-    learned: 'A small language model writes a fresh line that mentions last winter’s haggling.',
+    rules: 'Pick one of 20 pre-written lines: “Halt! State your business.”',
+    learned: 'A small language model writes a fresh line that mentions last winter’s bribe.',
     verdict: 'model',
     note: 'Fresh dialogue is the classic job for a language model, kept on a short leash.',
   },
@@ -70,17 +70,17 @@ export default function JobExplode() {
   const [mode, setMode] = useState<Record<string, 'rules' | 'learned'>>({})
 
   return (
-    <Demo tag="Demo" title="One moment in Mira’s shop, pulled apart">
+    <Demo tag="Demo" title="One moment at the city gate, pulled apart">
       <div className="wlf-scene">
         <div className="wlf-scene-strip">
           <span className="wlf-scene-who">🥷</span>
-          <span className="wlf-scene-bubble">“Got any cheap daggers?”</span>
+          <span className="wlf-scene-bubble">“Let me through, I’ve got business in town.”</span>
           <span className="wlf-scene-arrow">→</span>
-          <span className={`wlf-scene-mira ${apart ? 'is-apart' : ''}`}>🧝‍♀️</span>
-          <span className="wlf-scene-bubble wlf-scene-reply">“For you? After last winter… left wall. I’m watching.”</span>
+          <span className={`wlf-scene-npc ${apart ? 'is-apart' : ''}`}>💂</span>
+          <span className="wlf-scene-bubble wlf-scene-reply">“After last winter’s bribe? Go on through. I’m watching you.”</span>
         </div>
         <button className="wlf-btn wlf-btn-primary" onClick={() => setApart((a) => !a)}>
-          {apart ? 'Put her back together' : '🔍 Pull Mira apart into jobs'}
+          {apart ? 'Put the guard back together' : '🔍 Pull the guard apart into jobs'}
         </button>
       </div>
 

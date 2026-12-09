@@ -4,20 +4,20 @@ import { Demo } from './ui'
 type Kind = 'classifier' | 'slm' | 'memory' | 'policy' | 'rules'
 
 const kinds: Record<Kind, { icon: string; name: string; what: string; example: string }> = {
-  classifier: { icon: '🏷', name: 'Classifier', what: 'Picks a label from a fixed list.', example: 'GLiClass tagging a line as “threat”, “haggle” or “greeting”' },
-  slm: { icon: '💬', name: 'Small language model', what: 'Writes new text.', example: 'Qwen3-0.6B or SmolLM2 writing Mira’s reply' },
-  memory: { icon: '🗂', name: 'Memory lookup', what: 'Finds past events that match now.', example: 'Embeddings that fetch “the hooded haggler from last winter”' },
+  classifier: { icon: '🏷', name: 'Classifier', what: 'Picks a label from a fixed list.', example: 'GLiClass tagging a line as “threat”, “bribe” or “greeting”' },
+  slm: { icon: '💬', name: 'Small language model', what: 'Writes new text.', example: 'Qwen3-0.6B or SmolLM2 writing the guard’s reply' },
+  memory: { icon: '🗂', name: 'Memory lookup', what: 'Finds past events that match now.', example: 'Embeddings that fetch “the hooded briber from last winter”' },
   policy: { icon: '🦾', name: 'RL policy', what: 'Turns body state into motor actions, many times a second.', example: 'An active ragdoll that keeps its balance when hit' },
   rules: { icon: '📜', name: 'Keep it as rules', what: 'Hand-written logic. Exact and cheap.', example: 'A* pathfinding, a door state machine' },
 }
 
 const tasks: { text: string; answer: Kind; why: string }[] = [
-  { text: 'Is the player’s typed message a threat, a haggle or a greeting?', answer: 'classifier', why: 'A fixed set of labels from messy text is a classifier’s home turf.' },
-  { text: 'Write Mira’s reply in her own voice.', answer: 'slm', why: 'Only a language model can produce fresh sentences.' },
-  { text: 'Recall what this customer did on earlier visits.', answer: 'memory', why: 'Store events, then fetch the ones that match the current moment.' },
+  { text: 'Is the player’s typed message a threat, a bribe or a greeting?', answer: 'classifier', why: 'A fixed set of labels from messy text is a classifier’s home turf.' },
+  { text: 'Write the guard’s reply in its own voice.', answer: 'slm', why: 'Only a language model can produce fresh sentences.' },
+  { text: 'Recall what this traveller did on earlier visits.', answer: 'memory', why: 'Store events, then fetch the ones that match the current moment.' },
   { text: 'Keep a stumbling guard on its feet after an explosion.', answer: 'policy', why: 'Continuous balance control is a classic reinforcement learning job (your Sketch I).' },
-  { text: 'Find a route from the counter to the storeroom.', answer: 'rules', why: 'A* already finds the best route, exactly and quickly. Learning would only add risk.' },
-  { text: 'Never sell to someone flagged as a thief.', answer: 'rules', why: 'A hard guarantee must be a rule. A model that is right 95% of the time is wrong here 1 time in 20.' },
+  { text: 'Find a route from the gate to the barracks.', answer: 'rules', why: 'A* already finds the best route, exactly and quickly. Learning would only add risk.' },
+  { text: 'Never let someone flagged as wanted through the gate.', answer: 'rules', why: 'A hard guarantee must be a rule. A model that is right 95% of the time is wrong here 1 time in 20.' },
 ]
 
 export default function JobMatcher() {
@@ -90,12 +90,12 @@ const sketches = [
   },
   {
     name: 'Sketch II',
-    title: 'Mira, the shopkeeper with memory',
-    face: '🧝‍♀️',
+    title: 'A shopkeeper NPC with memory',
+    face: '🛒',
     layers: [
       { k: 'classifier' as Kind, text: 'GLiClass: what does the customer want? are they a threat?' },
       { k: 'memory' as Kind, text: 'Memory of past visits and events' },
-      { k: 'slm' as Kind, text: 'Qwen3-0.6B / SmolLM2: what Mira says' },
+      { k: 'slm' as Kind, text: 'Qwen3-0.6B / SmolLM2: what the shopkeeper says' },
       { k: 'rules' as Kind, text: 'Shop logic, prices, inventory, the “no thieves” guarantee' },
     ],
   },

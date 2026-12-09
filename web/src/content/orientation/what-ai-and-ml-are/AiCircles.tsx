@@ -21,7 +21,7 @@ const rings = [
     what: 'AI that learns its behavior from examples, instead of a person writing every rule.',
     analogy: 'Like learning to ride a bike by trying and wobbling, not by reading a manual.',
     examples: ['Spam filters', 'Shopping and video recommendations', 'Card-fraud detection'],
-    game: 'Predicting whether a customer will steal from Mira, learned from records of past players.',
+    game: 'Forza’s Drivatar: a rival car that learns how you drive from your own laps.',
   },
   {
     id: 'dl',
@@ -43,7 +43,7 @@ const rings = [
     what: 'Deep learning models that create new things: text, images, music, speech. Language models are the text kind.',
     analogy: 'Like your phone’s autocomplete, if it had read a whole library and could keep going for pages.',
     examples: ['Chatbots', 'Image generators', 'Coding assistants'],
-    game: 'Mira speaking lines no writer scripted, using a small model such as Qwen3-0.6B (your Sketch II).',
+    game: 'An NPC speaking lines no writer scripted, using a small model such as Qwen3-0.6B (your Sketch II).',
   },
 ]
 

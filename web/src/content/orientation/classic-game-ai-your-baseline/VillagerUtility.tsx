@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { Demo } from './ui'
 
-type World = { customers: number; stock: number; hunger: number; hour: number; suspicion: number }
+type World = { friends: number; boredom: number; hunger: number; hour: number; danger: number }
 type InputKey = keyof World
 
+// A Sims-style villager: needs that grow over the day, each turned into a score by a response curve.
 const inputs: Record<InputKey, { label: string; icon: string; min: number; max: number; step: number; unit: string }> = {
-  customers: { label: 'Customers waiting', icon: '🧑‍🤝‍🧑', min: 0, max: 5, step: 1, unit: '' },
-  stock: { label: 'Shelf stock', icon: '📦', min: 0, max: 100, step: 1, unit: '%' },
-  hunger: { label: 'Mira’s hunger', icon: '🍞', min: 0, max: 100, step: 1, unit: '%' },
+  friends: { label: 'Friends nearby', icon: '🧑‍🤝‍🧑', min: 0, max: 5, step: 1, unit: '' },
+  boredom: { label: 'Boredom', icon: '🥱', min: 0, max: 100, step: 1, unit: '%' },
+  hunger: { label: 'Hunger', icon: '🍞', min: 0, max: 100, step: 1, unit: '%' },
   hour: { label: 'Time of day', icon: '🕰', min: 8, max: 22, step: 0.1, unit: ':00' },
-  suspicion: { label: 'How shifty the customer looks', icon: '🦹', min: 0, max: 100, step: 1, unit: '%' },
+  danger: { label: 'How close the wolf is', icon: '🐺', min: 0, max: 100, step: 1, unit: '%' },
 }
 
 const norm = (k: InputKey, v: number) => (v - inputs[k].min) / (inputs[k].max - inputs[k].min)
@@ -20,38 +21,38 @@ type Option = { id: string; label: string; icon: string; input: InputKey; curveN
 
 const options: Option[] = [
   {
-    id: 'serve',
-    label: 'Serve customers',
-    icon: '🛎',
-    input: 'customers',
-    curveName: 'rises with the queue',
+    id: 'chat',
+    label: 'Chat with friends',
+    icon: '💬',
+    input: 'friends',
+    curveName: 'rises with the crowd',
     curve: (x) => (x === 0 ? 0 : 0.45 + 0.5 * x),
-    mod: (w) => 1 - (w.suspicion / 100) * 0.5,
-    modNote: 'lower if the customer looks shifty',
+    mod: (w) => 1 - (w.danger / 100) * 0.5,
+    modNote: 'lower while a wolf is prowling',
   },
   {
-    id: 'watch',
-    label: 'Keep an eye on the shifty one',
-    icon: '👀',
-    input: 'suspicion',
+    id: 'flee',
+    label: 'Run from the wolf',
+    icon: '🏃',
+    input: 'danger',
     curveName: 'slow, then sharp (squared)',
     curve: (x) => x * x,
-    mod: (w) => (w.customers > 0 ? 1 : 0.15),
-    modNote: 'only matters if someone is in the shop',
+    mod: () => 1,
+    modNote: 'nothing else changes it',
   },
   {
-    id: 'restock',
-    label: 'Restock the shelves',
-    icon: '📦',
-    input: 'stock',
-    curveName: 'urgent as stock runs out',
-    curve: (x) => 0.9 * Math.pow(1 - x, 1.6),
-    mod: (w) => (w.customers > 2 ? 0.6 : 1),
-    modNote: 'waits if a crowd is queuing',
+    id: 'play',
+    label: 'Play the guitar',
+    icon: '🎸',
+    input: 'boredom',
+    curveName: 'grows with boredom',
+    curve: (x) => 0.95 * Math.pow(x, 1.2),
+    mod: (w) => (w.friends > 2 ? 0.6 : 1),
+    modNote: 'waits if a crowd of friends is around',
   },
   {
     id: 'eat',
-    label: 'Eat lunch',
+    label: 'Eat a meal',
     icon: '🍞',
     input: 'hunger',
     curveName: 'S-curve: ignored, then urgent',
@@ -60,22 +61,22 @@ const options: Option[] = [
     modNote: 'nothing else changes it',
   },
   {
-    id: 'close',
-    label: 'Close up for the night',
-    icon: '🔒',
+    id: 'sleep',
+    label: 'Go to bed',
+    icon: '🛏',
     input: 'hour',
     curveName: 'flat, then climbs after 8 pm',
     curve: (x) => (x < 12 / 14 ? 0.04 : 0.5 + ((x - 12 / 14) / (2 / 14)) * 0.5),
-    mod: (w) => (w.customers > 0 ? 0.55 : 1),
-    modNote: 'waits for the last customers',
+    mod: (w) => (w.friends > 0 ? 0.55 : 1),
+    modNote: 'stays up a little if friends are still around',
   },
   {
-    id: 'polish',
-    label: 'Polish the counter',
-    icon: '✨',
+    id: 'idle',
+    label: 'Wander the village',
+    icon: '🚶',
     input: 'hour',
     curveName: 'always a little (fallback)',
-    curve: () => 0.15,
+    curve: () => 0.1,
     mod: () => 1,
     modNote: 'a constant: the “nothing better to do” option',
   },
@@ -84,9 +85,9 @@ const options: Option[] = [
 const scoreAll = (w: World) => options.map((o) => ({ o, s: Math.max(0, Math.min(1, o.curve(norm(o.input, w[o.input])) * o.mod(w))) }))
 const winnerOf = (w: World) => scoreAll(w).reduce((a, b) => (b.s > a.s ? b : a)).o
 
-const START: World = { customers: 2, stock: 60, hunger: 30, hour: 10, suspicion: 10 }
+const START: World = { friends: 2, boredom: 40, hunger: 30, hour: 10, danger: 10 }
 
-export default function MiraUtility() {
+export default function VillagerUtility() {
   const [world, setWorld] = useState<World>(START)
   const [focus, setFocus] = useState('eat')
   const [timeline, setTimeline] = useState<string[]>([])
@@ -103,7 +104,7 @@ export default function MiraUtility() {
     window.clearInterval(timer.current)
     setTimeline([])
     setPlaying(true)
-    let w: World = { customers: 1, stock: 70, hunger: 20, hour: 8, suspicion: 5 }
+    let w: World = { friends: 1, boredom: 30, hunger: 20, hour: 8, danger: 5 }
     let seed = 3
     const rand = () => {
       seed = (seed * 16807) % 2147483647
@@ -116,16 +117,17 @@ export default function MiraUtility() {
       const n = { ...w }
       n.hour = Math.min(22, w.hour + 0.2)
       n.hunger = Math.min(100, w.hunger + 2.4)
+      n.boredom = Math.min(100, w.boredom + 6)
       if (pick.id === 'eat') n.hunger = Math.max(0, w.hunger - 45)
-      if (pick.id === 'serve') {
-        n.customers = Math.max(0, w.customers - 1)
-        n.stock = Math.max(0, w.stock - 9)
+      if (pick.id === 'chat') {
+        n.friends = Math.max(0, w.friends - 1)
+        n.boredom = Math.max(0, w.boredom - 6)
       }
-      if (pick.id === 'restock') n.stock = Math.min(100, w.stock + 40)
-      if (pick.id === 'watch') n.suspicion = Math.max(0, w.suspicion - 40)
-      if (n.hour < 20 && rand() < 0.45) n.customers = Math.min(5, n.customers + 1)
-      n.suspicion = rand() < 0.08 ? 85 : Math.max(0, n.suspicion - 4)
-      if (pick.id === 'close' || n.hour >= 22) {
+      if (pick.id === 'play') n.boredom = Math.max(0, w.boredom - 35)
+      if (pick.id === 'flee') n.danger = Math.max(0, w.danger - 40)
+      if (n.hour < 20 && rand() < 0.45) n.friends = Math.min(5, n.friends + 1)
+      n.danger = rand() < 0.08 ? 85 : Math.max(0, n.danger - 4)
+      if (pick.id === 'sleep' || n.hour >= 22) {
         window.clearInterval(timer.current)
         setPlaying(false)
       }
@@ -145,7 +147,7 @@ export default function MiraUtility() {
   const cy = Math.max(0, Math.min(1, f.curve(cx)))
 
   return (
-    <Demo title="Mira scores every option and does the best one">
+    <Demo title="A Sims-style villager scores every option and does the best one">
       <div className="cga-ut">
         <div className="cga-ut-inputs">
           {(Object.keys(inputs) as InputKey[]).map((k) => (
@@ -184,7 +186,7 @@ export default function MiraUtility() {
               </button>
             ))}
           <p className="cga-ut-choice" aria-live="polite">
-            Mira chooses: <strong>
+            The villager chooses: <strong>
               {best.icon} {best.label}
             </strong>
           </p>
@@ -216,7 +218,7 @@ export default function MiraUtility() {
             </strong>
             : {f.curveName}. Then multiplied by a modifier: {f.modNote}.
           </p>
-          <p className="cga-muted">The curve is where the designer’s taste lives: its shape decides when Mira starts to care.</p>
+          <p className="cga-muted">The curve is where the designer’s taste lives: its shape decides when the villager starts to care.</p>
         </div>
       </div>
 
@@ -227,7 +229,7 @@ export default function MiraUtility() {
         <button className="cga-btn cga-btn-ghost" onClick={() => setWorld(START)} disabled={playing}>
           Reset
         </button>
-        <div className="cga-ut-ribbon" aria-label="What Mira chose through the day">
+        <div className="cga-ut-ribbon" aria-label="What the villager chose through the day">
           {timeline.map((id, i) => (
             <i key={i} className={`cga-ut-c-${id}`} title={options.find((o) => o.id === id)!.label} />
           ))}

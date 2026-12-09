@@ -18,24 +18,22 @@
   --wlf-wall: #4a4656;
 }
 
-@media (prefers-color-scheme: dark) {
-  .wlf {
-    --wlf-a: #a99cf0;
-    --wlf-a-soft: #26223a;
-    --wlf-b: #7ab6e6;
-    --wlf-b-soft: #1b2733;
-    --wlf-c: #6fc9a6;
-    --wlf-c-soft: #18291f;
-    --wlf-d: #e8a06c;
-    --wlf-d-soft: #2e2219;
-    --wlf-e: #e48bb8;
-    --wlf-good: #6fd09a;
-    --wlf-good-soft: #17291f;
-    --wlf-bad: #f0877c;
-    --wlf-bad-soft: #321b19;
-    --wlf-ink-soft: rgba(255, 255, 255, 0.05);
-    --wlf-wall: #5b5866;
-  }
+:root[data-theme='dark'] .wlf {
+  --wlf-a: #a99cf0;
+  --wlf-a-soft: #26223a;
+  --wlf-b: #7ab6e6;
+  --wlf-b-soft: #1b2733;
+  --wlf-c: #6fc9a6;
+  --wlf-c-soft: #18291f;
+  --wlf-d: #e8a06c;
+  --wlf-d-soft: #2e2219;
+  --wlf-e: #e48bb8;
+  --wlf-good: #6fd09a;
+  --wlf-good-soft: #17291f;
+  --wlf-bad: #f0877c;
+  --wlf-bad-soft: #321b19;
+  --wlf-ink-soft: rgba(255, 255, 255, 0.05);
+  --wlf-wall: #5b5866;
 }
 
 .wlf p {
@@ -753,10 +751,8 @@
   --wlf-e-soft: #f8e6ef;
 }
 
-@media (prefers-color-scheme: dark) {
-  .wlf {
-    --wlf-e-soft: #2f1c26;
-  }
+:root[data-theme='dark'] .wlf {
+  --wlf-e-soft: #2f1c26;
 }
 
 /* ---------- Hero ---------- */
@@ -803,7 +799,7 @@
   gap: 4px;
 }
 
-.wlf-hero-mira {
+.wlf-hero-npc {
   font-size: 44px;
   animation: wlf-bob 3s ease-in-out infinite;
 }
@@ -863,15 +859,15 @@
 }
 
 .wlf-scene-who,
-.wlf-scene-mira {
+.wlf-scene-npc {
   font-size: 36px;
 }
 
-.wlf-scene-mira {
+.wlf-scene-npc {
   transition: transform 0.5s, filter 0.5s;
 }
 
-.wlf-scene-mira.is-apart {
+.wlf-scene-npc.is-apart {
   transform: scale(1.25);
   filter: drop-shadow(0 0 10px var(--wlf-a));
 }
@@ -1191,33 +1187,33 @@
   color: var(--text-h);
 }
 
-.wlf-pipe-mira {
+.wlf-pipe-npc {
   transition: background 0.3s;
 }
 
-.wlf-pipe-mira code {
+.wlf-pipe-npc code {
   font-size: 12px;
 }
 
-.wlf-pipe-mira b {
+.wlf-pipe-npc b {
   margin-left: auto;
   font-size: 13px;
 }
 
-.wlf-pipe-mira.is-ok {
+.wlf-pipe-npc.is-ok {
   background: var(--wlf-good-soft);
 }
 
-.wlf-pipe-mira.is-ok b {
+.wlf-pipe-npc.is-ok b {
   color: var(--wlf-good);
 }
 
-.wlf-pipe-mira.is-bad {
+.wlf-pipe-npc.is-bad {
   background: var(--wlf-bad-soft);
   animation: wlf-shake 0.4s;
 }
 
-.wlf-pipe-mira.is-bad b {
+.wlf-pipe-npc.is-bad b {
   color: var(--wlf-bad);
 }
 
@@ -1344,7 +1340,7 @@
 .wlf .wlf-gate-dot text {
   font-size: 11px;
   font-weight: 800;
-  fill: #fff;
+  fill: var(--bg);
 }
 
 .wlf-gate-dot.is-good circle {

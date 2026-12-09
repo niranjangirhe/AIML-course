@@ -18,24 +18,22 @@
   --cst-wall: #4a4656;
 }
 
-@media (prefers-color-scheme: dark) {
-  .cst {
-    --cst-a: #a99cf0;
-    --cst-a-soft: #26223a;
-    --cst-b: #7ab6e6;
-    --cst-b-soft: #1b2733;
-    --cst-c: #6fc9a6;
-    --cst-c-soft: #18291f;
-    --cst-d: #e8a06c;
-    --cst-d-soft: #2e2219;
-    --cst-e: #e48bb8;
-    --cst-good: #6fd09a;
-    --cst-good-soft: #17291f;
-    --cst-bad: #f0877c;
-    --cst-bad-soft: #321b19;
-    --cst-ink-soft: rgba(255, 255, 255, 0.05);
-    --cst-wall: #5b5866;
-  }
+:root[data-theme='dark'] .cst {
+  --cst-a: #a99cf0;
+  --cst-a-soft: #26223a;
+  --cst-b: #7ab6e6;
+  --cst-b-soft: #1b2733;
+  --cst-c: #6fc9a6;
+  --cst-c-soft: #18291f;
+  --cst-d: #e8a06c;
+  --cst-d-soft: #2e2219;
+  --cst-e: #e48bb8;
+  --cst-good: #6fd09a;
+  --cst-good-soft: #17291f;
+  --cst-bad: #f0877c;
+  --cst-bad-soft: #321b19;
+  --cst-ink-soft: rgba(255, 255, 255, 0.05);
+  --cst-wall: #5b5866;
 }
 
 .cst p {
@@ -1103,12 +1101,12 @@
 
 .cst-mf-game {
   background: var(--cst-b);
-  color: #fff;
+  color: var(--bg);
 }
 
 .cst-mf-model {
   background: var(--cst-a);
-  color: #fff;
+  color: var(--bg);
 }
 
 .cst-mf-model.is-over {

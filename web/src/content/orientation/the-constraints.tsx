@@ -70,7 +70,7 @@ export default function TheConstraints() {
           <li>
             <span>⚡</span>
             <div>
-              <strong>Latency:</strong> how long from an event (the thief grabs a ring) to the NPC’s reaction. Your thesis
+              <strong>Latency:</strong> how long from an event (a vase smashes in the next room) to the NPC’s reaction. Your thesis
               targets <em>under 200 ms</em>.
             </div>
           </li>

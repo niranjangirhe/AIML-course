@@ -36,8 +36,8 @@ export const questions = [
     why: 'Fixing the seed or using temperature 0 makes failures repeatable, so you can find and fix them.',
   },
   {
-    q: 'When does a learned Mira “beat the baseline”?',
-    options: ['When she adapts better, even if she sometimes stutters', 'When she passes every constraint and adapts better than rule-based Mira', 'When she uses the biggest model that fits'],
+    q: 'When does a learned guard “beat the baseline”?',
+    options: ['When it adapts better, even if it sometimes stutters', 'When it passes every constraint and adapts better than the rule-based guard', 'When it uses the biggest model that fits'],
     answer: 1,
     why: 'Latency, smoothness, memory and consistency are pass/fail. Adaptability is only worth something once they all pass.',
   },

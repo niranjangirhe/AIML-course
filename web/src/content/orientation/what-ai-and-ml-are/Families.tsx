@@ -42,12 +42,12 @@ function Supervised() {
   const guess = near.filter((p) => p.c === 1).length >= 2 ? 1 : 0
   return (
     <div className="wai-fam-body">
-      <svg viewBox={`0 0 ${PW} ${PH}`} className="wai-fam-svg" role="img" aria-label="Labeled customers and a new one being classified">
+      <svg viewBox={`0 0 ${PW} ${PH}`} className="wai-fam-svg" role="img" aria-label="Labeled doughnuts and bagels and a new pastry being classified">
         <text x={PW / 2} y={PH - 4} textAnchor="middle" className="wai-axis-title">
-          time spent near the shelves →
+          diameter →
         </text>
         <text x={10} y={PH / 2} textAnchor="middle" className="wai-axis-title" transform={`rotate(-90 10 ${PH / 2})`}>
-          gold carried →
+          mass →
         </text>
         {near.map((p, i) => (
           <line key={`${qi}-${i}`} x1={q.x} y1={q.y} x2={p.x} y2={p.y} className="wai-nn-line" />
@@ -70,16 +70,17 @@ function Supervised() {
         </p>
         <p className="wai-legend-row">
           <span>
-            <i className="wai-dot wai-cls-0" /> paid honestly
+            <i className="wai-dot wai-cls-0" /> 🍩 doughnut
           </span>
           <span>
-            <i className="wai-dot wai-cls-1" /> stole something
+            <i className="wai-dot wai-cls-1" /> 🥯 bagel
           </span>
         </p>
         <p>
-          Mira has records of past customers, each labeled. When a new customer walks in, the model compares them
-          with the most similar past customers and predicts:{' '}
-          <b className={`wai-guess-${guess}`}>{guess ? 'watch this one!' : 'probably honest'}</b>
+          The classic task from the Crash Course video below: tell a doughnut from a bagel. Every past pastry was
+          weighed, measured and labeled. When a new one arrives, the model compares it with the three most similar
+          labeled pastries and predicts:{' '}
+          <b className={`wai-guess-${guess}`}>{guess ? '🥯 bagel' : '🍩 doughnut'}</b>
         </p>
         <p className="wai-muted">Everyday: spam filters, face unlock, house-price estimates.</p>
       </div>

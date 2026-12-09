@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Demo } from './ui'
 
-// What the "is this customer a thief?" classifier said about 16 customers, and whether it was right.
+// What the "is this traveller a threat?" classifier said about 16 travellers at the gate, and whether it was right.
 const calls = [
   { conf: 0.99, right: true },
   { conf: 0.97, right: true },
@@ -33,7 +33,7 @@ export default function ConfidenceGate() {
   const good = trusted.length - mistakes
 
   return (
-    <Demo title="How sure must the model be before Mira trusts it?">
+    <Demo title="How sure must the model be before the guard trusts it?">
       <svg viewBox="0 0 620 150" className="wlf-gate-svg" role="img" aria-label="Model decisions placed by confidence, with a threshold line">
         <rect x={X0} y={20} width={x(th) - X0} height={80} className="wlf-gate-fallback" />
         <rect x={x(th)} y={20} width={X1 - x(th)} height={80} className="wlf-gate-trust" />
@@ -74,15 +74,15 @@ export default function ConfidenceGate() {
         </div>
         <div className="is-bad">
           <span className="wlf-big">{mistakes}</span>
-          <span>mistakes players will see (thief welcomed, honest customer thrown out)</span>
+          <span>mistakes players will see (armed raider let in, honest farmer arrested)</span>
         </div>
         <div className="is-fb">
           <span className="wlf-big">{fallbacks}</span>
-          <span>handed to the safe rule: “serve, but keep watch”</span>
+          <span>handed to the safe rule: “search their bags, then let them in”</span>
         </div>
       </div>
       <p className="wlf-muted wlf-demo-note">
-        Slide right and mistakes vanish, but the model does less and less. Slide left and Mira becomes clever but
+        Slide right and mistakes vanish, but the model does less and less. Slide left and the guard becomes clever but
         unreliable. Notice the 94% mistake: no threshold catches every error, which is why the hard rules stay.
       </p>
     </Demo>

@@ -7,7 +7,7 @@ const N = 20
 const BASE = 11.5 // ms the rest of the game needs every frame
 const BUDGET = 1000 / 60
 const MODEL = 40 // ms of model work
-const EVENT = 3 // frame where the thief grabs a ring
+const EVENT = 3 // frame where the player knocks over a vase
 
 const plans: Record<Plan, { icon: string; name: string; how: string }> = {
   once: { icon: '🧱', name: 'All in one frame', how: 'Run the whole model the moment the event happens.' },
@@ -107,14 +107,14 @@ export default function AcrossFrames() {
         <g className="cst-af-event" transform={`translate(${EVENT * bw + bw / 2},0)`}>
           <line y1={-6} y2={H} />
           <text x={-4} y={-2} textAnchor="end">
-            💍 thief grabs
+            🏺 vase smashes
           </text>
         </g>
         {reacted && (
           <g className="cst-af-react" transform={`translate(${(sim.ready + 1) * bw},0)`}>
             <line y1={14} y2={H} />
             <text x={4} y={24} textAnchor="start">
-              🧝‍♀️ “Hey!”
+              💂 “Who’s there?”
             </text>
           </g>
         )}
@@ -132,7 +132,7 @@ export default function AcrossFrames() {
         </div>
         <div className={sim.delay <= 200 ? 'is-good' : 'is-bad'}>
           <b>{Math.round(sim.delay)} ms</b>
-          <span>from the grab to Mira’s reaction (target: under 200 ms)</span>
+          <span>from the crash to the guard’s reaction (target: under 200 ms)</span>
         </div>
       </div>
       <div className="cst-demo-foot">

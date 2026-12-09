@@ -14,10 +14,10 @@ const questions = [
     why: 'They sense, decide and act, so they are AI. Nothing was learned from data, so it is not ML.',
   },
   {
-    q: 'In Mira’s price model, what were the parameters?',
-    options: ['The item levels', 'The past selling prices', '“Gold per level” and “starting price”', 'The average miss'],
+    q: 'In the house-price model, what were the parameters?',
+    options: ['The house sizes', 'The past selling prices', '“Price per m²” and “base price”', 'The average miss'],
     answer: 2,
-    why: 'Parameters are the knobs. Levels are features, prices are labels, and the average miss is the error.',
+    why: 'Parameters are the knobs. Sizes are features, prices are labels, and the average miss is the error.',
   },
   {
     q: 'The thrower keeps overshooting, then falling short, then overshooting by more. What should you change?',

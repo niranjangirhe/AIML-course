@@ -90,7 +90,7 @@ export default function MemoryFit() {
         <span className="cst-big">{fits ? '✓ Fits' : '✗ Doesn’t fit'}</span>
         <span>
           {m.params}B knobs × {p.bytes} byte{p.bytes === 1 ? '' : 's'} each ≈ {modelGb.toFixed(2)} GB, and the game leaves {free} GB free.
-          {fits ? ' There is room to spare for Mira’s memory and the next NPC.' : ' The game would crash or swap textures out and stutter.'}
+          {fits ? ' There is room to spare for the NPC’s memory and the next NPC.' : ' The game would crash or swap textures out and stutter.'}
         </span>
       </div>
     </Demo>

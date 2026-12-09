@@ -7,8 +7,8 @@ import TuneGuard from './classic-game-ai-your-baseline/TuneGuard'
 import PathGrid from './classic-game-ai-your-baseline/PathGrid'
 import GuardFsm from './classic-game-ai-your-baseline/GuardFsm'
 import StateExplosion from './classic-game-ai-your-baseline/StateExplosion'
-import MiraTree from './classic-game-ai-your-baseline/MiraTree'
-import MiraUtility from './classic-game-ai-your-baseline/MiraUtility'
+import SoldierTree from './classic-game-ai-your-baseline/SoldierTree'
+import VillagerUtility from './classic-game-ai-your-baseline/VillagerUtility'
 import GuardGoap from './classic-game-ai-your-baseline/GuardGoap'
 import { ArchTable, PickArch } from './classic-game-ai-your-baseline/ArchCompare'
 import Quiz from './classic-game-ai-your-baseline/Quiz'
@@ -25,7 +25,7 @@ export default function ClassicGameAi() {
     <div className="cga">
       <div className="cga-intro">
         <p className="cga-lead">
-          Long before machine learning, games were full of guards that hunt you, shopkeepers that haggle and soldiers that
+          Long before machine learning, games were full of guards that hunt you, villagers that live out their day and soldiers that
           flank. All of it runs on a small toolbox of hand-written techniques. Learn the toolbox and you will know exactly
           what a learned model has to beat.
         </p>
@@ -73,7 +73,7 @@ export default function ClassicGameAi() {
         </Callout>
         <Callout kind="npc">
           <p>
-            Your research is judged on behavior players can feel: does Mira react on time, consistently, and in a way that
+            Your research is judged on behavior players can feel: does the NPC react on time, consistently, and in a way that
             makes sense? Any model you add must make the <em>performance</em> better, not just the math.
           </p>
         </Callout>
@@ -188,14 +188,14 @@ export default function ClassicGameAi() {
           </div>
         </div>
         <p>
-          Here is Mira’s shop brain as a tree. Change what is happening in the shop and watch each tick light up: green for
-          success, red for failure.
+          Here is the classic example from the video below: a combat soldier, Halo style. Change what is happening on the
+          battlefield and watch each tick light up: green for success, red for failure.
         </p>
-        <MiraTree />
+        <SoldierTree />
         <Callout kind="key">
           <p>
-            Order is priority. “Stop a thief” sits above “Serve a customer”, so Mira can never cheerfully serve a known thief,
-            however the rest of the tree is changed. Designers love trees because branches are easy to read, reuse and test.
+            Order is priority. “Escape a grenade” sits above “Fight the player”, so the soldier can never keep shooting while
+            standing on a live grenade, however the rest of the tree is changed. Designers love trees because branches are easy to read, reuse and test.
           </p>
         </Callout>
         <Video
@@ -206,8 +206,8 @@ export default function ClassicGameAi() {
         />
         <Callout kind="npc">
           <p>
-            In your Sketch II prototype, Mira welcomed a thief. In a behavior tree that bug is nearly impossible, because the
-            thief check always runs first. Keep that in mind: rules are bad at nuance, but very good at guarantees.
+            In your Sketch II prototype, the language model sometimes welcomed someone it should have refused. In a behavior
+            tree that bug is nearly impossible, because the safety check always runs first. Keep that in mind: rules are bad at nuance, but very good at guarantees.
           </p>
         </Callout>
       </Section>
@@ -225,10 +225,10 @@ export default function ClassicGameAi() {
           </p>
         </Callout>
         <p>
-          Each score comes from a <strong>response curve</strong>: a shape that turns a number (hunger, queue length, time)
-          into how much Mira cares. Move the sliders, click a bar to see its curve, then press “Play a whole day”.
+          Each score comes from a <strong>response curve</strong>: a shape that turns a number (hunger, boredom, time)
+          into how much the NPC cares. The example is a villager in the style of The Sims, the most famous utility-AI game. Move the sliders, click a bar to see its curve, then press “Play a whole day”.
         </p>
-        <MiraUtility />
+        <VillagerUtility />
         <Video
           id="d63hbJYYqM8"
           title="Utility AI with examples"
@@ -244,7 +244,7 @@ export default function ClassicGameAi() {
         </Callout>
         <Callout kind="npc" title="Your module project">
           <p>
-            At the end of this module you will rebuild Mira as a utility-AI NPC, just like this one. It becomes your{' '}
+            At the end of this module you will build a utility-AI NPC of your own, just like this villager. It becomes your{' '}
             <strong>baseline</strong>: the hand-built bar every learned model in the course must beat.
           </p>
         </Callout>
@@ -336,7 +336,7 @@ export default function ClassicGameAi() {
               <strong>GOAP</strong>: give a goal and small actions; a planner finds the cheapest chain.
             </li>
             <li>
-              All of them are hand-written. A utility-AI Mira is the <strong>baseline</strong> your models must beat.
+              All of them are hand-written. A well-tuned utility-AI NPC is the <strong>baseline</strong> your models must beat.
             </li>
           </ul>
         </div>

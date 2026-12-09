@@ -1,47 +1,48 @@
 import { useEffect, useRef, useState } from 'react'
 import { Demo } from './ui'
 
-type World = { customer: boolean; thief: boolean; empty: boolean }
+type World = { enemy: boolean; grenade: boolean; empty: boolean }
 type Kind = 'selector' | 'sequence' | 'condition' | 'action'
 type Node = { id: string; kind: Kind; label: string; test?: (w: World) => boolean; children?: Node[] }
 type Status = 'running' | 'success' | 'failure'
 
+// A classic combat soldier tree, in the spirit of the Halo 2 example from the AI and Games video.
 const tree: Node = {
   id: 'root',
   kind: 'selector',
-  label: 'What should Mira do? (try each until one works)',
+  label: 'What should the soldier do? (try each until one works)',
   children: [
     {
-      id: 'thief',
+      id: 'grenade',
       kind: 'sequence',
-      label: 'Stop a thief',
+      label: 'Escape a grenade',
       children: [
-        { id: 'c-thief', kind: 'condition', label: 'Is the customer a known thief?', test: (w) => w.customer && w.thief },
-        { id: 'a-shout', kind: 'action', label: 'Shout “Out of my shop!”' },
-        { id: 'a-lock', kind: 'action', label: 'Lock the till' },
+        { id: 'c-grenade', kind: 'condition', label: 'Did a grenade land nearby?', test: (w) => w.grenade },
+        { id: 'a-shout', kind: 'action', label: 'Shout “Grenade!”' },
+        { id: 'a-dive', kind: 'action', label: 'Dive away from it' },
       ],
     },
     {
-      id: 'serve',
+      id: 'fight',
       kind: 'sequence',
-      label: 'Serve a customer',
+      label: 'Fight the player',
       children: [
-        { id: 'c-cust', kind: 'condition', label: 'Is a customer at the counter?', test: (w) => w.customer },
-        { id: 'c-stock', kind: 'condition', label: 'Is the item in stock?', test: (w) => !w.empty },
-        { id: 'a-greet', kind: 'action', label: 'Greet them by name' },
-        { id: 'a-sell', kind: 'action', label: 'Sell the item' },
+        { id: 'c-see', kind: 'condition', label: 'Can I see the player?', test: (w) => w.enemy },
+        { id: 'c-ammo', kind: 'condition', label: 'Do I have ammo?', test: (w) => !w.empty },
+        { id: 'a-cover', kind: 'action', label: 'Move to cover' },
+        { id: 'a-fire', kind: 'action', label: 'Fire a burst' },
       ],
     },
     {
-      id: 'restock',
+      id: 'reload',
       kind: 'sequence',
-      label: 'Restock the shelves',
+      label: 'Reload',
       children: [
-        { id: 'c-empty', kind: 'condition', label: 'Is a shelf empty?', test: (w) => w.empty },
-        { id: 'a-fetch', kind: 'action', label: 'Fetch stock from the cellar' },
+        { id: 'c-empty', kind: 'condition', label: 'Is my magazine empty?', test: (w) => w.empty },
+        { id: 'a-reload', kind: 'action', label: 'Duck down and reload' },
       ],
     },
-    { id: 'a-polish', kind: 'action', label: 'Polish the counter' },
+    { id: 'a-patrol', kind: 'action', label: 'Patrol the route' },
   ],
 }
 
@@ -93,8 +94,8 @@ function Row({ node, status, depth }: { node: Node; status: Record<string, Statu
   )
 }
 
-export default function MiraTree() {
-  const [world, setWorld] = useState<World>({ customer: true, thief: false, empty: false })
+export default function SoldierTree() {
+  const [world, setWorld] = useState<World>({ enemy: true, grenade: false, empty: false })
   const [status, setStatus] = useState<Record<string, Status>>({})
   const [doing, setDoing] = useState<string[]>([])
   const timer = useRef<number | undefined>(undefined)
@@ -123,35 +124,29 @@ export default function MiraTree() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [world])
 
-  const set = (k: keyof World, v: boolean) =>
-    setWorld((w) => {
-      const n = { ...w, [k]: v }
-      if (k === 'thief' && v) n.customer = true
-      if (k === 'customer' && !v) n.thief = false
-      return n
-    })
+  const set = (k: keyof World, v: boolean) => setWorld((w) => ({ ...w, [k]: v }))
 
   return (
-    <Demo title="Mira’s behavior tree, one tick at a time">
+    <Demo title="A soldier’s behavior tree, one tick at a time">
       <div className="cga-bt">
         <div className="cga-bt-world">
-          <p className="cga-meter-label">The shop right now</p>
+          <p className="cga-meter-label">The battlefield right now</p>
           <label className="cga-check">
-            <input type="checkbox" checked={world.customer} onChange={(e) => set('customer', e.target.checked)} />
-            🧑 Customer at the counter
+            <input type="checkbox" checked={world.enemy} onChange={(e) => set('enemy', e.target.checked)} />
+            🧍 Player is in sight
           </label>
           <label className="cga-check">
-            <input type="checkbox" checked={world.thief} onChange={(e) => set('thief', e.target.checked)} />
-            🦹 …and they are a known thief
+            <input type="checkbox" checked={world.grenade} onChange={(e) => set('grenade', e.target.checked)} />
+            💣 A grenade just landed nearby
           </label>
           <label className="cga-check">
             <input type="checkbox" checked={world.empty} onChange={(e) => set('empty', e.target.checked)} />
-            📦 A shelf is empty
+            🔫 Magazine is empty
           </label>
-          <div className="cga-bt-mira">
-            <span className="cga-bt-face">🧝‍♀️</span>
+          <div className="cga-bt-agent">
+            <span className="cga-bt-face">🪖</span>
             <div aria-live="polite">
-              <p className="cga-meter-label">Mira does</p>
+              <p className="cga-meter-label">The soldier does</p>
               {doing.length ? (
                 <ol>
                   {doing.map((d) => (

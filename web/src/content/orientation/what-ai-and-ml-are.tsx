@@ -63,7 +63,7 @@ export default function WhatAiAndMlAre() {
           <span>🕹 9 interactive demos</span>
         </div>
         <div className="wai-cast">
-          <p className="wai-cast-title">Two characters will follow us through the lesson</p>
+          <p className="wai-cast-title">Two classic examples will follow us through the lesson</p>
           <div className="wai-cast-row">
             <div className="wai-cast-card">
               <span className="wai-cast-face" aria-hidden>
@@ -76,11 +76,11 @@ export default function WhatAiAndMlAre() {
             </div>
             <div className="wai-cast-card">
               <span className="wai-cast-face" aria-hidden>
-                🧝‍♀️
+                🏠
               </span>
               <div>
-                <strong>Mira, the shopkeeper</strong>
-                <p>Runs a shop in a fantasy town. Sets prices, remembers customers, and should not welcome a thief.</p>
+                <strong>The house-price predictor</strong>
+                <p>The “hello world” of machine learning: guess what a house will sell for from its size, learned from past sales.</p>
               </div>
             </div>
           </div>
@@ -184,13 +184,13 @@ export default function WhatAiAndMlAre() {
       <Section title="Models, parameters and training in plain words" kicker="Part 2 · The core idea">
         <p>
           ML comes with its own vocabulary. The words sound technical, but each one names a simple idea. Click a
-          card to flip it and see the word used in Mira’s shop.
+          card to flip it and see the word used in the house-price example.
         </p>
         <Glossary />
         <p>
-          The best way to understand these words is to <em>be</em> the learning algorithm. Mira wants a rule for
-          pricing items by their level. Her model is a straight line with two knobs (two <strong>parameters</strong>
-          ): how much the price goes up per level, and the starting price. Turn the knobs until the line passes close
+          The best way to understand these words is to <em>be</em> the learning algorithm. An estate agent wants a rule
+          for pricing houses by their size. The model is a straight line with two knobs (two{' '}
+          <strong>parameters</strong>): how much the price goes up per square metre, and a base price. Turn the knobs until the line passes close
           to the real prices. The red lines show how far off each guess is.
         </p>
         <KnobFitter />
@@ -208,7 +208,7 @@ export default function WhatAiAndMlAre() {
           </p>
         </Callout>
         <p>
-          Our shop model has two knobs. The models you will build later have thousands, millions or billions. The
+          Our house-price model has two knobs. The models you will build later have thousands, millions or billions. The
           idea is exactly the same; there are just more knobs to turn.
         </p>
         <ModelScale />
@@ -268,7 +268,7 @@ export default function WhatAiAndMlAre() {
           <p>
             This split is the heart of your research. “On-device” means inference runs on the player’s own hardware,
             next to the game, with no server. It has to be fast enough to fit inside a frame and reliable enough that
-            Mira never greets a thief like a friend.
+            the guard never waves an intruder through as a friend.
           </p>
         </Callout>
       </Section>

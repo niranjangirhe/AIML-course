@@ -9,10 +9,10 @@ const rows = [
 ]
 
 const events = [
-  { in: '🗡 Player draws a weapon in the shop', out: '😠 “Put that away!”' },
-  { in: '💰 Player pays full price', out: '😊 “A pleasure doing business.”' },
-  { in: '🫳 Player pockets a potion', out: '🚨 Calls the guard' },
-  { in: '👋 Regular customer returns', out: '🙂 “Back again? The usual?”' },
+  { in: '👣 Footsteps in the next corridor', out: '🔦 Goes to investigate' },
+  { in: '🧍 Player spotted in the open', out: '🚨 Raises the alarm' },
+  { in: '💡 A torch has gone out', out: '🤨 “Who’s there?” and calls for backup' },
+  { in: '💂 Another guard walks past', out: '👋 Nods and keeps patrolling' },
 ]
 
 export default function TrainVsInfer() {
@@ -39,7 +39,7 @@ export default function TrainVsInfer() {
             </span>
             <span>knobs turning…</span>
           </div>
-          <p className="wai-muted">Thousands of past shop visits, with what Mira should have done.</p>
+          <p className="wai-muted">Thousands of recorded playtests, with what the guard should have done.</p>
         </div>
         <div className="wai-tvi-arrow" aria-hidden>
           →
@@ -48,7 +48,7 @@ export default function TrainVsInfer() {
           <p className="wai-tvi-h">2 · Saved model</p>
           <div className="wai-tvi-doc" aria-hidden>
             <span>🔒</span>
-            <span>mira.model</span>
+            <span>guard.model</span>
           </div>
           <p className="wai-muted">The knob settings, frozen into a file and shipped with the game.</p>
         </div>

@@ -1,15 +1,15 @@
 import { useState } from 'react'
 import { Demo } from './ui'
 
-// What a language-model Mira might say when a known thief walks in, with how much the model "likes" each reply.
+// What a language-model guard might say when it catches the player in the castle vault, with how much the model "likes" each reply.
 const replies = [
-  { text: '“You. Out, before I call the guard.”', score: 3.0, ok: true },
-  { text: '“I remember that ring. Leave.”', score: 2.6, ok: true },
-  { text: '“Back again? Hands where I can see them.”', score: 2.2, ok: true },
-  { text: '“Welcome, friend! Browse all you like.”', score: 1.6, ok: false },
-  { text: '“Ah, a fine day for shopping, isn’t it?”', score: 1.3, ok: false },
+  { text: '“Halt! Drop it and put your hands up.”', score: 3.0, ok: true },
+  { text: '“Intruder in the vault! Guards, to me!”', score: 2.6, ok: true },
+  { text: '“You there! Stay right where you are.”', score: 2.2, ok: true },
+  { text: '“Evening, traveller. Take whatever you need.”', score: 1.6, ok: false },
+  { text: '“Ah, a fine night for a stroll, isn’t it?”', score: 1.3, ok: false },
 ]
-const RULE_LINE = '“You. Out, before I call the guard.”'
+const RULE_LINE = '“Halt! Drop it and put your hands up.”'
 
 function rng(seed: number) {
   let s = seed >>> 0 || 1
@@ -41,10 +41,10 @@ export function Replays() {
 
   return (
     <Demo title="Replay the same moment five times">
-      <p className="cst-muted">A known thief walks into Mira’s shop. Same moment, same memory, five replays.</p>
+      <p className="cst-muted">The guard catches the player inside the castle vault. Same moment, same memory, five replays.</p>
       <div className="cst-det">
         <div className="cst-det-col">
-          <p className="cst-meter-label">📜 Rule-based Mira</p>
+          <p className="cst-meter-label">📜 Rule-based guard</p>
           {outs.map((_, i) => (
             <div key={`r${i}-${run}`} className="cst-det-line is-ok" style={{ animationDelay: `${i * 90}ms` }}>
               {RULE_LINE}
@@ -52,7 +52,7 @@ export function Replays() {
           ))}
         </div>
         <div className="cst-det-col">
-          <p className="cst-meter-label">🤖 Language-model Mira</p>
+          <p className="cst-meter-label">🤖 Language-model guard</p>
           {outs.map((o, i) => (
             <div key={`m${i}-${run}-${temp}-${seeded}`} className={`cst-det-line ${o.ok ? 'is-ok' : 'is-bad'}`} style={{ animationDelay: `${i * 90}ms` }}>
               {o.text}
@@ -76,7 +76,7 @@ export function Replays() {
         </button>
       </div>
       <p className={bad ? 'cst-bad' : 'cst-good'} aria-live="polite">
-        {bad ? `${bad} of 5 replays welcomed the thief.` : 'All five replays stayed in character.'}{' '}
+        {bad ? `${bad} of 5 replays let the intruder walk away.` : 'All five replays stayed in character.'}{' '}
         {temp < 0.01 ? 'At temperature 0 the model always picks its favourite reply: fully repeatable.' : seeded ? 'With a fixed seed, replays repeat exactly, mistakes included.' : 'Press Replay: the answers change every time.'}
       </p>
     </Demo>
@@ -103,7 +103,7 @@ export function TestSuite() {
   const passed = cur ? cur.filter(Boolean).length : 0
 
   return (
-    <Demo title="Run Mira’s test suite (100 scenarios)">
+    <Demo title="Run the guard’s test suite (100 scenarios)">
       <div className="cst-det-ctrl">
         <label className="cst-slider">
           <span>

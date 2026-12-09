@@ -26,8 +26,8 @@ const questions = [
     why: 'Sequence = “do all of these in order”. Selector = “try these until one works”.',
   },
   {
-    q: 'In utility AI, how does Mira decide?',
-    options: ['She follows the first rule that matches', 'She scores every option and picks the highest', 'She plans several steps ahead'],
+    q: 'In utility AI, how does the villager decide?',
+    options: ['It follows the first rule that matches', 'It scores every option and picks the highest', 'It plans several steps ahead'],
     answer: 1,
     why: 'Each option gets a score from response curves; the best score wins.',
   },
@@ -38,7 +38,7 @@ const questions = [
     why: 'The planner chains small actions into a plan that reaches the goal at the lowest cost.',
   },
   {
-    q: 'Why is a utility-AI Mira the baseline for your thesis?',
+    q: 'Why is a hand-built utility-AI NPC the baseline for your thesis?',
     options: [
       'Because models are always worse',
       'A learned model must beat a solid hand-built NPC on speed, consistency and adaptability to be worth it',

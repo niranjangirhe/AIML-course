@@ -16,22 +16,20 @@
   --wai-ink-soft: rgba(20, 18, 26, 0.05);
 }
 
-@media (prefers-color-scheme: dark) {
-  .wai {
-    --wai-a: #a99cf0;
-    --wai-a-soft: #26223a;
-    --wai-b: #7ab6e6;
-    --wai-b-soft: #1b2733;
-    --wai-c: #6fc9a6;
-    --wai-c-soft: #18291f;
-    --wai-d: #e8a06c;
-    --wai-d-soft: #2e2219;
-    --wai-good: #6fd09a;
-    --wai-good-soft: #17291f;
-    --wai-bad: #f0877c;
-    --wai-bad-soft: #321b19;
-    --wai-ink-soft: rgba(255, 255, 255, 0.05);
-  }
+:root[data-theme='dark'] .wai {
+  --wai-a: #a99cf0;
+  --wai-a-soft: #26223a;
+  --wai-b: #7ab6e6;
+  --wai-b-soft: #1b2733;
+  --wai-c: #6fc9a6;
+  --wai-c-soft: #18291f;
+  --wai-d: #e8a06c;
+  --wai-d-soft: #2e2219;
+  --wai-good: #6fd09a;
+  --wai-good-soft: #17291f;
+  --wai-bad: #f0877c;
+  --wai-bad-soft: #321b19;
+  --wai-ink-soft: rgba(255, 255, 255, 0.05);
 }
 
 .wai p {
@@ -1702,7 +1700,7 @@
 .wai .wai-query .wai-query-q {
   font-size: 15px;
   font-weight: 800;
-  fill: #fff;
+  fill: var(--bg);
 }
 
 .wai-guess-0 {

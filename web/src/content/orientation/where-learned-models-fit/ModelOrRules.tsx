@@ -17,7 +17,7 @@ const presets: { name: string; icon: string; a: Record<string, boolean> }[] = [
   { name: 'A door that opens', icon: '🚪', a: { messy: false, solved: true, critical: false, variety: false, data: false, budget: true } },
   { name: 'Guard pathfinding', icon: '🗺', a: { messy: false, solved: true, critical: true, variety: false, data: true, budget: true } },
   { name: 'Understanding typed requests', icon: '⌨️', a: { messy: true, solved: false, critical: false, variety: true, data: true, budget: true } },
-  { name: 'Mira’s dialogue', icon: '💬', a: { messy: true, solved: false, critical: false, variety: true, data: true, budget: true } },
+  { name: 'Gate guard’s dialogue', icon: '💬', a: { messy: true, solved: false, critical: false, variety: true, data: true, budget: true } },
   { name: 'Quest reward amounts', icon: '💰', a: { messy: false, solved: true, critical: true, variety: false, data: false, budget: true } },
   { name: 'Boss adapting to your style', icon: '🐉', a: { messy: true, solved: false, critical: true, variety: true, data: true, budget: true } },
 ]

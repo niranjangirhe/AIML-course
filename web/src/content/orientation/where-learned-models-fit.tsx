@@ -31,7 +31,7 @@ export default function WhereLearnedModelsFit() {
             <em>predictable · cheap · testable</em>
           </div>
           <div className="wlf-hero-mid">
-            <span className="wlf-hero-mira">🧝‍♀️</span>
+            <span className="wlf-hero-npc">💂</span>
             <span className="wlf-hero-plus">best of both</span>
           </div>
           <div className="wlf-hero-side">
@@ -44,8 +44,8 @@ export default function WhereLearnedModelsFit() {
 
       <Section title="An NPC is a bundle of jobs" kicker="Part 1 · Taking an NPC apart">
         <p>
-          From the outside, Mira is one character. On the inside she does several quite different jobs, one after
-          another, every time a customer speaks. Press the button to see them.
+          Take a guard at a city gate, the kind every open-world RPG has. From the outside it is one character. On the
+          inside it does several quite different jobs, one after another, every time a traveller speaks. Press the button to see them.
         </p>
         <JobExplode />
         <Callout kind="analogy">
@@ -89,9 +89,9 @@ export default function WhereLearnedModelsFit() {
 
       <Section title="Hybrid designs: models inside a scripted loop" kicker="Part 2 · Putting them together">
         <p>
-          The tempting design is to hand everything to one big model: “here is what the customer said, decide what to do
+          The tempting design is to hand everything to one big model: “here is what the traveller said, decide what to do
           and say it”. The safer design keeps the game’s scripted loop in charge and calls small models for the jobs
-          they are good at. Try both with each customer line.
+          they are good at. Try both with each traveller’s line.
         </p>
         <HybridPipeline />
         <Callout kind="analogy">
@@ -103,8 +103,8 @@ export default function WhereLearnedModelsFit() {
         </Callout>
         <Callout kind="npc">
           <p>
-            Look at the fourth customer. With the model in charge, Mira greets a known thief warmly: the same failure your
-            Sketch II prototype showed. In the hybrid, memory and a hard rule catch it before the language model writes a
+            Look at the fourth traveller. With the model in charge, the guard waves a wanted criminal through with a smile:
+            the same kind of failure your Sketch II prototype showed. In the hybrid, memory and a hard rule catch it before the language model writes a
             single word.
           </p>
         </Callout>

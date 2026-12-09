@@ -1,9 +1,9 @@
 const models = [
-  { name: 'Mira’s price model (above)', n: 2, label: '2', note: 'you trained it by hand' },
+  { name: 'The house-price model (above)', n: 2, label: '2', note: 'you trained it by hand' },
   { name: 'A small decision tree for a guard', n: 200, label: '~200', note: 'Module 4' },
   { name: 'AlexNet (2012)', n: 60e6, label: '60 million', note: 'the image model that started the deep-learning boom' },
   { name: 'SmolLM2-360M', n: 360e6, label: '360 million', note: 'a small language model that runs on a laptop' },
-  { name: 'Qwen3-0.6B', n: 0.6e9, label: '600 million', note: 'the model in your Mira prototype' },
+  { name: 'Qwen3-0.6B', n: 0.6e9, label: '600 million', note: 'the model in your Sketch II prototype' },
   { name: 'GPT-3 (2020)', n: 175e9, label: '175 billion', note: 'needs a data centre, not a game PC' },
 ]
 

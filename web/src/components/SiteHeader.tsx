@@ -2,6 +2,7 @@ import { Link, NavLink } from 'react-router-dom'
 import { course } from '../data/curriculum'
 import { allTopics, topicKey } from '../lib/course'
 import { useProgress } from '../hooks/useProgress'
+import ThemeToggle from './ThemeToggle'
 
 export default function SiteHeader() {
   const { count } = useProgress()
@@ -25,6 +26,7 @@ export default function SiteHeader() {
             </span>
             {pct}%
           </span>
+          <ThemeToggle />
         </nav>
       </div>
     </header>

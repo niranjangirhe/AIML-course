@@ -42,10 +42,10 @@ export default function Scorecard() {
   const fmt = (m: Metric, v: number) => (m.unit === 'GB' ? v.toFixed(2) : m.unit === '%' ? v.toFixed(1) : Math.round(v).toString())
 
   return (
-    <Demo title="Build your own Mira and score it against the baseline">
+    <Demo title="Build your own learned guard and score it against the baseline">
       <div className="cst-sc-ctrl">
         <div>
-          <p className="cst-meter-label">Models inside Mira</p>
+          <p className="cst-meter-label">Models inside the guard</p>
           <div className="cst-chips">
             {(Object.keys(sizes) as Size[]).map((k) => (
               <button key={k} className={`cst-chip ${size === k ? 'is-on' : ''}`} onClick={() => setSize(k)}>
@@ -78,8 +78,8 @@ export default function Scorecard() {
         <thead>
           <tr>
             <th>Metric</th>
-            <th>📜 Rule Mira (baseline)</th>
-            <th>🤖 Your Mira</th>
+            <th>📜 Rule-based guard (baseline)</th>
+            <th>🤖 Your guard</th>
           </tr>
         </thead>
         <tbody>
@@ -114,7 +114,7 @@ export default function Scorecard() {
         <span className="cst-big">{allPass ? '🏆' : '🔧'}</span>
         <span>
           {allPass
-            ? 'Your Mira passes every constraint and adapts better than the baseline. That is the bar the thesis sets.'
+            ? 'Your guard passes every constraint and adapts better than the baseline. That is the bar the thesis sets.'
             : 'Not yet. A model only earns its place if it passes every row, not just the interesting one.'}
         </span>
       </div>

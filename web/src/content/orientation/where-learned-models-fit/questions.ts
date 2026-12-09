@@ -7,12 +7,12 @@ export const questions = [
   },
   {
     q: 'Which job is the best fit for a small language model?',
-    options: ['Finding a route to the storeroom', 'Writing Mira’s reply in her own voice', 'Refusing service to a known thief'],
+    options: ['Finding a route to the barracks', 'Writing the guard’s reply in its own voice', 'Arresting a known wanted criminal'],
     answer: 1,
     why: 'Generating fresh sentences is exactly what language models do.',
   },
   {
-    q: 'In a hybrid design, who has the final say on what Mira actually does?',
+    q: 'In a hybrid design, who has the final say on what the guard actually does?',
     options: ['The language model', 'The scripted loop (rules)', 'The player'],
     answer: 1,
     why: 'Models suggest labels, memories and words. The script decides which actions are allowed.',

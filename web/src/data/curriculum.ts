@@ -43,7 +43,7 @@ export const course = {
     'A hands-on course that starts from zero and builds, step by step, to the research in your thesis proposal: compact models on the player’s own device that make NPCs remember, decide, react and speak.',
   thesis:
     'How can compact models running on the player’s own device make NPC behavior dynamic, from adaptive decisions to physics-driven responses, while maintaining real-time performance and behavioral consistency?',
-  gap: 'Your prototypes showed that compact models are already fast enough. What they lacked was reliable behavior: Mira welcomed a thief, and the ragdoll ignored the weight of what hit it. This course is built to close that gap.',
+  gap: 'Your prototypes showed that compact models are already fast enough. What they lacked was reliable behavior: the shopkeeper NPC welcomed someone it should have refused, and the ragdoll ignored the weight of what hit it. This course is built to close that gap.',
   metrics: [
     { name: 'Response latency', detail: 'Event to action, inside a budget such as 200 ms.' },
     { name: 'Behavioral consistency', detail: 'Decisions follow memory and event details.' },
@@ -62,7 +62,7 @@ export const researchQuestions: ResearchQuestion[] = [
 
 export const sketchNames: Record<string, string> = {
   'Sketch I': 'Physics-driven reactions',
-  'Sketch II': 'Mira, the shopkeeper with memory',
+  'Sketch II': 'Shopkeeper with memory',
   'Sketch III': 'Adaptive bosses',
   'Sketch IV': 'Evolving enemy populations',
   'Sketch V': 'Traffic that remembers',
@@ -137,7 +137,7 @@ export const parts: Part[] = [
             ],
           },
         ],
-        project: 'Rebuild rule-based Mira as a utility-AI NPC. It becomes the baseline every model must beat.',
+        project: 'Build a rule-based guard NPC with a behavior tree and utility scoring. It becomes the baseline every model must beat.',
       },
       {
         id: 'python',
@@ -172,7 +172,7 @@ export const parts: Part[] = [
             subtopics: ['Line, bar and scatter plots with matplotlib', 'Histograms and distributions', 'Plotting results honestly'],
           },
         ],
-        project: 'Simulate 1,000 shop visits to Mira, log them to a table and chart how her prices vary.',
+        project: 'Simulate 1,000 guard patrols, log every sighting to a table and chart which states the guard spends its time in.',
       },
       {
         id: 'math',
@@ -332,7 +332,7 @@ export const parts: Part[] = [
           },
         ],
         project:
-          'Build linear and logistic regression from scratch in NumPy, then compare logistic regression, k-NN, naive Bayes and an SVM in scikit-learn on predicting whether a player will steal from Mira again. Cluster boss-fight logs into play styles with k-means.',
+          'Build linear and logistic regression from scratch in NumPy, then compare logistic regression, k-NN, naive Bayes and an SVM in scikit-learn on predicting whether a player will quit the game (churn), the classic game-analytics task. Cluster boss-fight logs into play styles with k-means.',
       },
       {
         id: 'decision-models',
@@ -429,7 +429,7 @@ export const parts: Part[] = [
             subtopics: ['Hyperparameter search', 'Tracking runs', 'Seeds and reproducibility'],
           },
         ],
-        project: 'Train a small network to imitate rule-based Mira, then measure where it disagrees with the rules.',
+        project: 'Train a small network to imitate the rule-based guard, then measure where it disagrees with the rules.',
       },
       {
         id: 'sequence-models',
@@ -459,7 +459,7 @@ export const parts: Part[] = [
             subtopics: ['1D convolutions for sequences', 'State space models in brief'],
           },
         ],
-        project: 'Give Mira a GRU memory that reads her interaction history and picks her response.',
+        project: 'Give the guard a GRU memory that reads the player’s recent actions and picks its response.',
       },
       {
         id: 'transformers',
@@ -505,7 +505,7 @@ export const parts: Part[] = [
         summary:
           'Models that return a choice, a score or a probability that game code can use directly, like GLiClass and Laya.',
         npcAngle:
-          'This is the decision engine of Mira and the ragdoll. Fine-tuning it is the most direct fix for the failures you found.',
+          'This is the decision engine of your shopkeeper and ragdoll prototypes. Fine-tuning it is the most direct fix for the failures you found.',
         rqs: ['Q6', 'Q1'],
         sketches: ['Sketch I', 'Sketch II', 'Sketch III'],
         topics: [
@@ -569,7 +569,7 @@ export const parts: Part[] = [
             ],
           },
         ],
-        project: 'LoRA fine-tune a small model to write Mira’s lines so it stops copying the prompt.',
+        project: 'LoRA fine-tune a small model to write a gate guard’s lines so it stops copying the prompt.',
       },
       {
         id: 'non-autoregressive',
@@ -607,7 +607,7 @@ export const parts: Part[] = [
         level: 'Advanced',
         summary: 'Knowing when a model’s answer can be trusted, and when the game should use a script instead.',
         npcAngle:
-          'Mira’s confidence came from hand-written rules. Here you learn to measure real confidence and set a fallback threshold.',
+          'In your prototypes, confidence came from hand-written rules. Here you learn to measure real confidence and set a fallback threshold.',
         rqs: ['Q5'],
         sketches: ['Sketch I', 'Sketch II'],
         topics: [
@@ -632,7 +632,7 @@ export const parts: Part[] = [
             subtopics: ['Consistency test suites', 'Scenario tests from game history', 'Measuring decision quality, not just accuracy'],
           },
         ],
-        project: 'Calibrate your fine-tuned Mira classifier and pick a fallback threshold from a reliability diagram.',
+        project: 'Calibrate your fine-tuned intent classifier and pick a fallback threshold from a reliability diagram.',
       },
       {
         id: 'memory',
@@ -662,7 +662,7 @@ export const parts: Part[] = [
           },
         ],
         project:
-          'Make Mira treat the regular, the thief and the friend who stole differently, and prove it over a 50-turn test.',
+          'Make a gate guard treat a stranger, a wanted criminal and an old friend with a past crime differently, and prove it over a 50-turn test.',
       },
     ],
   },
@@ -854,7 +854,7 @@ export const parts: Part[] = [
             subtopics: ['Knowledge distillation', 'Pruning', 'Small architectures by design'],
           },
         ],
-        project: 'Distill and quantize your Mira classifier, and chart size, speed and decision quality.',
+        project: 'Distill and quantize your intent classifier, and chart size, speed and decision quality.',
       },
       {
         id: 'languages',
@@ -921,7 +921,7 @@ export const parts: Part[] = [
           },
         ],
         project:
-          'Export the Mira classifier from PyTorch to ONNX, run it from C# and from C++, and get each decision under 5 ms on the CPU.',
+          'Export the intent classifier from PyTorch to ONNX, run it from C# and from C++, and get each decision under 5 ms on the CPU.',
       },
       {
         id: 'deployment',

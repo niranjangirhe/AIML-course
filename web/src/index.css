@@ -15,26 +15,26 @@
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --header-h: 56px;
 
-  color-scheme: light dark;
+  color-scheme: light;
   font: 16px/1.6 var(--sans);
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #131417;
-    --surface: #1b1c21;
-    --text: #c9c6cf;
-    --text-h: #f4f2f7;
-    --muted: #8e8a97;
-    --border: #2c2d35;
-    --accent: #7fc8b2;
-    --accent-soft: #1d2d29;
-    --warm: #e2a65c;
-    --warm-soft: #2c2318;
-  }
+/* Dark theme: set on <html> by the inline script in index.html and by useTheme. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #131417;
+  --surface: #1b1c21;
+  --text: #c9c6cf;
+  --text-h: #f4f2f7;
+  --muted: #8e8a97;
+  --border: #2c2d35;
+  --accent: #7fc8b2;
+  --accent-soft: #1d2d29;
+  --warm: #e2a65c;
+  --warm-soft: #2c2318;
 }
 
 * {
@@ -354,19 +354,17 @@ a {
   background: #f8e6e2;
 }
 
-@media (prefers-color-scheme: dark) {
-  .level-beginner {
-    color: #7fc8b2;
-    background: #1d2d29;
-  }
-  .level-intermediate {
-    color: #c3aef0;
-    background: #2a2438;
-  }
-  .level-advanced {
-    color: #f0a595;
-    background: #3a2420;
-  }
+:root[data-theme='dark'] .level-beginner {
+  color: #7fc8b2;
+  background: #1d2d29;
+}
+:root[data-theme='dark'] .level-intermediate {
+  color: #c3aef0;
+  background: #2a2438;
+}
+:root[data-theme='dark'] .level-advanced {
+  color: #f0a595;
+  background: #3a2420;
 }
 
 /* Roadmap strip */
@@ -653,6 +651,49 @@ a {
 .site-nav a.active,
 .site-nav a:hover {
   color: var(--text-h);
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-h);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  animation: theme-spin 0.35s ease;
+}
+
+@keyframes theme-spin {
+  from {
+    transform: rotate(-90deg) scale(0.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle svg {
+    animation: none;
+  }
 }
 
 .progress-pill {
