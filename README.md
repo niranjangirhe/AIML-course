@@ -3,6 +3,7 @@
 Hands-on course: **On-Device AI for Dynamic NPCs**.
 
 The course website lives in [`web/`](web/) (Vite + React + TypeScript + React Router).
+Once deployed, it is available at <https://niranjangirhe.github.io/AIML-course/>.
 
 ```bash
 cd web
@@ -11,6 +12,10 @@ npm run dev
 ```
 
 Then open http://localhost:5173.
+
+GitHub Pages deploys the site from `main` using the workflow in
+`.github/workflows/pages.yml`. The workflow builds `web/` and publishes it
+automatically after each push to `main`.
 
 ## Structure
 
